@@ -1,0 +1,12 @@
+# Project: Formula 1 Analytics Service
+- Stack: Python 3.11+, FastAPI, SQLAlchemy (2.0 style), PyMySQL, FastF1, Pandas, Uvicorn.
+- Database: MySQL 8.0+.
+  - Store relational entity data: seasons, races, circuits, drivers, results.
+  - Store telemetry query summaries & lap aggregate metrics (lap times, sector deltas, top speeds).
+- FastF1 Strategy:
+  - Cache raw FastF1 calls in `.cache/fastf1` to avoid external rate limits.
+  - Extract and normalize required lap slices into MySQL for fast subsequent queries.
+- Code Rules:
+  - Use Pydantic v2 schemas for request validation and response serialization.
+  - Manage database sessions via FastAPI `Depends()` yielding an `AsyncSession` or standard `Session`.
+  - Include pytest tests with mock fixtures for external API and database tests.

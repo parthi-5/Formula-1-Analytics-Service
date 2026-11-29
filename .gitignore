@@ -1,0 +1,29 @@
+# Environments
+venv/
+.venv/
+backend/venv/
+backend/.venv/
+env/
+.env.local
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# FastF1 and app cache
+.cache/
+backend/.cache/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# 1. Stop Git from tracking .env (does not delete your local file)
+git rm --cached .env
+
+# 2. Add .env to .gitignore so it stays ignored in the future
+Add-Content -Path .gitignore -Value "`n.env"
+.env
