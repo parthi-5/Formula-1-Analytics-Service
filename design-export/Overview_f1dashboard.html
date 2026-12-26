@@ -1,0 +1,478 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1. Overview — F1 Analytics Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B0E14',
+        'surface': '#141923',
+        'on-surface': '#F8FAFC',
+        'surface-elevated': '#1A202C',
+        'on-surface-elevated': '#F8FAFC',
+        'border-subtle': '#1E2532',
+        'primary': '#E10600',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#410100',
+        'on-primary-container': '#FFDAD4',
+        'text-primary': '#F8FAFC',
+        'text-secondary': '#94A3B8',
+        'text-muted': '#64748B',
+        'status-positive': '#22C55E',
+        'status-negative': '#EF4444',
+        'status-warning': '#F59E0B',
+        'podium-gold': '#FACC15',
+        'tire-soft': '#EF4444',
+        'tire-medium': '#FACC15',
+        'tire-hard': '#F8FAFC',
+        'tire-inter': '#22C55E',
+        'tire-wet': '#3B82F6',
+        'team-mclaren': '#FF8000',
+        'team-mercedes': '#27F4D2',
+        'team-redbull': '#3671C6',
+        'team-ferrari': '#E8002D',
+        'team-aston': '#229971',
+        'team-williams': '#64C4FF',
+        'team-alpine': '#FF87BC',
+        'team-rb': '#6692FF',
+        'team-haas': '#B6BABD',
+        'team-audi': '#F50537',
+        'team-cadillac': '#D4AF37',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-text-primary font-body">
+  <div class="min-h-[1024px] flex flex-col pb-20 md:pb-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Top Navigation Bar (Desktop & Tablet) -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-border-subtle">
+      <div class="max-w-7xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="../overview/F1AnalyticsHubOverview.html" class="flex items-center gap-3 shrink-0">
+          <svg class="w-7 h-7 text-primary" viewBox="0 0 32 24" fill="none" aria-hidden="true">
+            <path d="M2 18L9 6H17L12 14H22L26 6H30L24 18H2Z" fill="currentColor"></path>
+          </svg>
+          <span class="font-headline text-headline-sm text-text-primary" data-design-text-token="headline-sm">F1 Analytics Hub</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-5 lg:gap-7 overflow-x-auto h-full">
+          <a href="../overview/F1AnalyticsHubOverview.html" aria-current="page" class="h-full inline-flex items-center border-b-2 border-primary text-text-primary font-label text-label-lg whitespace-nowrap">
+            <span data-design-text-token="label-lg">1. Overview</span>
+          </a>
+          <a href="../teams/ConstructorsDirectory.html" class="h-full inline-flex items-center border-b-2 border-transparent text-text-secondary hover:text-text-primary font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">2. Teams</span>
+          </a>
+          <a href="../team-profile/ConstructorTeamProfile.html" class="h-full inline-flex items-center border-b-2 border-transparent text-text-secondary hover:text-text-primary font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">3. Team Profile</span>
+          </a>
+          <a href="../driver-analytics/DriverWeekendReport.html" class="h-full inline-flex items-center border-b-2 border-transparent text-text-secondary hover:text-text-primary font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">4. Driver Analytics</span>
+          </a>
+          <a href="../predict/RacePodiumPredictor.html" class="h-full inline-flex items-center border-b-2 border-transparent text-text-secondary hover:text-text-primary font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">5. Predict</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Live telemetry active" class="inline-block w-2 h-2 rounded-full bg-status-positive"></span>
+          <span class="font-mono text-mono-sm text-text-secondary tabular-nums" data-design-text-token="mono-sm">2026 SEASON</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-8 flex flex-col gap-8">
+      <!-- Section 1: Hero Banner -->
+      <section aria-labelledby="hero-title" class="bg-surface border border-border-subtle rounded-xl p-6 md:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="flex flex-col gap-4 max-w-3xl">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-surface-elevated border border-border-subtle">
+            <span class="material-symbols-outlined text-primary text-base" aria-hidden="true">speed</span>
+            <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider" data-design-text-token="label-sm">Formula 1 Analytics &amp; Engineering Platform</span>
+          </div>
+          <h1 id="hero-title" class="font-display text-display-lg-mobile lg:text-display-lg text-text-primary text-balance" data-design-text-token="display-lg">
+            What is Formula 1?
+          </h1>
+          <ul class="flex flex-col gap-2.5 text-text-secondary font-body text-body-md">
+            <li class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-primary text-lg shrink-0 mt-0.5" aria-hidden="true">chevron_right</span>
+              <span data-design-text-token="body-md">The pinnacle of international motorsport featuring 11 constructors and 22 drivers competing across 24 global Grand Prix weekends.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-primary text-lg shrink-0 mt-0.5" aria-hidden="true">chevron_right</span>
+              <span data-design-text-token="body-md">A high-speed engineering and strategy championship where titles are decided by thousandths of a second.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-primary text-lg shrink-0 mt-0.5" aria-hidden="true">chevron_right</span>
+              <span data-design-text-token="body-md">Points are awarded to the top 10 finishers in each Grand Prix (25-18-15-12-10-8-6-4-2-1) plus Sprint race points.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="flex flex-wrap lg:flex-col items-stretch sm:items-center lg:items-stretch gap-3 shrink-0">
+          <!-- COMPONENT: button-primary -->
+          <a href="https://www.formula1.com" target="_blank" rel="noopener noreferrer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Formula1.com</span>
+            <span class="material-symbols-outlined text-base" aria-hidden="true">open_in_new</span>
+          </a>
+          <!-- COMPONENT: button-secondary -->
+          <a href="https://www.fia.com/regulation/category/110" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-surface-elevated border border-border-subtle text-text-primary font-label text-label-lg hover:border-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">FIA.com Regulations</span>
+            <span class="material-symbols-outlined text-base" aria-hidden="true">open_in_new</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Section 2: Engine & Technical Regulations Explorer -->
+      <section aria-labelledby="regulations-heading" class="flex flex-col gap-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h2 id="regulations-heading" class="font-headline text-headline-md text-text-primary" data-design-text-token="headline-md">
+              Engine &amp; Technical Regulations Explorer
+            </h2>
+            <p class="font-body text-body-sm text-text-secondary mt-1" data-design-text-token="body-sm">
+              Compare FIA chassis, power unit, and aerodynamic rules across regulation eras.
+            </p>
+          </div>
+          <div class="flex items-center gap-3">
+            <label for="season-selector" class="font-label text-label-md text-text-secondary" data-design-text-token="label-md">Select Year</label>
+            <select id="season-selector" class="bg-surface-elevated border border-border-subtle rounded px-3 py-2 font-mono text-mono-md text-text-primary focus:border-primary focus:ring-0">
+              <option value="2026" selected>2026 (New Era)</option>
+              <option value="2022">2022–2025 (Ground Effect)</option>
+              <option value="2014">2014–2021 (Turbo-Hybrid)</option>
+              <option value="2009">2009–2013 (V8 &amp; KERS)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 3 KPI Cards -->
+        <div id="regulations-cards" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border-subtle hover:border-primary rounded-lg p-5 flex flex-col gap-3 h-full transition-colors duration-state-change">
+            <header class="flex items-center justify-between gap-2">
+              <h3 class="font-label text-label-md text-text-secondary uppercase tracking-wider" data-design-text-token="label-md">Power Unit Split</h3>
+              <span class="material-symbols-outlined text-primary text-xl" aria-hidden="true">bolt</span>
+            </header>
+            <div class="flex flex-col gap-1.5">
+              <p id="reg-pu-headline" class="font-headline text-headline-md text-text-primary" data-design-text-token="headline-md">50% ICE / 50% Electric</p>
+              <p id="reg-pu-subtext" class="font-body text-body-sm text-text-secondary text-pretty" data-design-text-token="body-sm">1.6L V6 Turbo ICE (400 kW) paired with expanded 350 kW MGU-K; MGU-H removed.</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border-subtle hover:border-primary rounded-lg p-5 flex flex-col gap-3 h-full transition-colors duration-state-change">
+            <header class="flex items-center justify-between gap-2">
+              <h3 class="font-label text-label-md text-text-secondary uppercase tracking-wider" data-design-text-token="label-md">100% Sustainable Fuel</h3>
+              <span class="material-symbols-outlined text-status-positive text-xl" aria-hidden="true">eco</span>
+            </header>
+            <div class="flex flex-col gap-1.5">
+              <p id="reg-fuel-headline" class="font-headline text-headline-md text-text-primary" data-design-text-token="headline-md">Carbon-Neutral Drop-In</p>
+              <p id="reg-fuel-subtext" class="font-body text-body-sm text-text-secondary text-pretty" data-design-text-token="body-sm">Advanced fossil-free synthetic fuels derived from carbon capture, municipal waste, and biomass.</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border-subtle hover:border-primary rounded-lg p-5 flex flex-col gap-3 h-full transition-colors duration-state-change">
+            <header class="flex items-center justify-between gap-2">
+              <h3 class="font-label text-label-md text-text-secondary uppercase tracking-wider" data-design-text-token="label-md">Active Aerodynamics</h3>
+              <span class="material-symbols-outlined text-podium-gold text-xl" aria-hidden="true">air</span>
+            </header>
+            <div class="flex flex-col gap-1.5">
+              <p id="reg-aero-headline" class="font-headline text-headline-md text-text-primary" data-design-text-token="headline-md">X-Mode / Z-Mode</p>
+              <p id="reg-aero-subtext" class="font-body text-body-sm text-text-secondary text-pretty" data-design-text-token="body-sm">Moveable front and rear wings switching between low-drag straight-line mode and high-downforce cornering mode.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Historical Archive Accordion -->
+        <details class="bg-surface border border-border-subtle rounded-lg group">
+          <summary class="px-5 py-4 cursor-pointer flex items-center justify-between gap-4 list-none">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-primary text-xl" aria-hidden="true">history</span>
+              <span class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">View Year-by-Year Historical Regulation Archive (FIA - F1 Era Comparison)</span>
+            </div>
+            <span class="material-symbols-outlined text-text-secondary group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+          </summary>
+          <div class="px-5 pb-5 pt-2 border-t border-border-subtle grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <button type="button" data-era="2026" class="era-pill text-left p-3.5 rounded bg-surface-elevated border border-primary flex flex-col gap-1">
+              <span class="font-mono text-mono-sm text-podium-gold" data-design-text-token="mono-sm">2026–Present</span>
+              <span class="font-label text-label-md text-text-primary" data-design-text-token="label-md">50/50 Hybrid &amp; Active Aero</span>
+            </button>
+            <button type="button" data-era="2022" class="era-pill text-left p-3.5 rounded bg-surface-elevated border border-border-subtle hover:border-primary flex flex-col gap-1 transition-colors duration-state-change">
+              <span class="font-mono text-mono-sm text-text-secondary" data-design-text-token="mono-sm">2022–2025</span>
+              <span class="font-label text-label-md text-text-primary" data-design-text-token="label-md">Ground Effect Aerodynamics</span>
+            </button>
+            <button type="button" data-era="2014" class="era-pill text-left p-3.5 rounded bg-surface-elevated border border-border-subtle hover:border-primary flex flex-col gap-1 transition-colors duration-state-change">
+              <span class="font-mono text-mono-sm text-text-secondary" data-design-text-token="mono-sm">2014–2021</span>
+              <span class="font-label text-label-md text-text-primary" data-design-text-token="label-md">1.6L V6 Turbo-Hybrid &amp; MGU-H</span>
+            </button>
+            <button type="button" data-era="2009" class="era-pill text-left p-3.5 rounded bg-surface-elevated border border-border-subtle hover:border-primary flex flex-col gap-1 transition-colors duration-state-change">
+              <span class="font-mono text-mono-sm text-text-secondary" data-design-text-token="mono-sm">2009–2013</span>
+              <span class="font-label text-label-md text-text-primary" data-design-text-token="label-md">2.4L Naturally Aspirated V8 &amp; KERS</span>
+            </button>
+          </div>
+        </details>
+      </section>
+
+      <!-- Section 3: AI Beginner-Friendly Breakdown -->
+      <section aria-labelledby="ai-breakdown-heading" class="bg-surface border border-border-subtle rounded-xl p-6 flex flex-col gap-5">
+        <div class="flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-primary text-2xl" aria-hidden="true">psychology</span>
+            <h2 id="ai-breakdown-heading" class="font-headline text-headline-md text-text-primary" data-design-text-token="headline-md">
+              AI Beginner-Friendly Breakdown: What This Means On Track
+            </h2>
+          </div>
+          <span class="font-mono text-mono-sm text-text-secondary hidden sm:inline" data-design-text-token="mono-sm">GEMINI RACE BRIEF</span>
+        </div>
+
+        <ul class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <li class="bg-surface-elevated border border-border-subtle rounded-lg p-4 flex flex-col gap-2">
+            <h3 id="ai-t1" class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Why Cars Drive Differently</h3>
+            <p id="ai-b1" class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">With half the power coming from the battery, drivers actively harvest braking energy and deploy boost down every straight.</p>
+          </li>
+          <li class="bg-surface-elevated border border-border-subtle rounded-lg p-4 flex flex-col gap-2">
+            <h3 id="ai-t2" class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">No More Old DRS</h3>
+            <p id="ai-b2" class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Standard Drag Reduction is replaced by Active Aero, allowing front and rear wings to flatten on straights.</p>
+          </li>
+          <li class="bg-surface-elevated border border-border-subtle rounded-lg p-4 flex flex-col gap-2">
+            <h3 id="ai-t3" class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Overtake Override Mode</h3>
+            <p id="ai-b3" class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Chasing drivers within 1 second receive an extra electrical energy boost (&#39;Manual Override&#39;) to attack.</p>
+          </li>
+        </ul>
+
+        <!-- Interactive Glossary Chips -->
+        <div class="flex flex-col gap-3 pt-2 border-t border-border-subtle">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider mr-1" data-design-text-token="label-sm">Quick Glossary:</span>
+            <button type="button" data-glossary="mguk" class="glossary-chip px-3 py-1.5 rounded-full bg-surface-elevated border border-border-subtle hover:border-primary font-label text-label-md text-text-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-md">What is MGU-K?</span>
+            </button>
+            <button type="button" data-glossary="active-aero" class="glossary-chip px-3 py-1.5 rounded-full bg-surface-elevated border border-border-subtle hover:border-primary font-label text-label-md text-text-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-md">What is Active Aero?</span>
+            </button>
+            <button type="button" data-glossary="points" class="glossary-chip px-3 py-1.5 rounded-full bg-surface-elevated border border-border-subtle hover:border-primary font-label text-label-md text-text-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-md">How Points Work</span>
+            </button>
+            <button type="button" data-glossary="override" class="glossary-chip px-3 py-1.5 rounded-full bg-surface-elevated border border-border-subtle hover:border-primary font-label text-label-md text-text-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Manual Override Mode</span>
+            </button>
+          </div>
+          <div id="glossary-popover" class="hidden bg-background border border-primary rounded-lg p-4 flex items-start justify-between gap-4">
+            <div>
+              <h4 id="glossary-title" class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg"></h4>
+              <p id="glossary-body" class="font-body text-body-sm text-text-secondary mt-1" data-design-text-token="body-sm"></p>
+            </div>
+            <button type="button" id="glossary-close" aria-label="Close definition" class="text-text-secondary hover:text-text-primary">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">close</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Sticky Bottom Tab Bar -->
+    <nav aria-label="Mobile Navigation" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-surface border-t border-border-subtle grid grid-cols-5 h-16">
+      <a href="../overview/F1AnalyticsHubOverview.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 text-text-primary border-t-2 border-primary">
+        <span class="material-symbols-outlined text-xl text-primary" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Overview</span>
+      </a>
+      <a href="../teams/ConstructorsDirectory.html" class="flex flex-col items-center justify-center gap-0.5 text-text-secondary">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">groups</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Teams</span>
+      </a>
+      <a href="../team-profile/ConstructorTeamProfile.html" class="flex flex-col items-center justify-center gap-0.5 text-text-secondary">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">garage</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+      </a>
+      <a href="../driver-analytics/DriverWeekendReport.html" class="flex flex-col items-center justify-center gap-0.5 text-text-secondary">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">analytics</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Driver</span>
+      </a>
+      <a href="../predict/RacePodiumPredictor.html" class="flex flex-col items-center justify-center gap-0.5 text-text-secondary">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">emoji_events</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Predict</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    const eraData = {
+      '2026': {
+        puH: '50% ICE / 50% Electric',
+        puS: '1.6L V6 Turbo ICE (400 kW) paired with expanded 350 kW MGU-K; MGU-H removed.',
+        fuelH: 'Carbon-Neutral Drop-In',
+        fuelS: 'Advanced fossil-free synthetic fuels derived from carbon capture, municipal waste, and biomass.',
+        aeroH: 'X-Mode / Z-Mode',
+        aeroS: 'Moveable front and rear wings switching between low-drag straight-line mode and high-downforce cornering mode.',
+        aiT1: 'Why Cars Drive Differently',
+        aiB1: 'With half the power coming from the battery, drivers actively harvest braking energy and deploy boost down every straight.',
+        aiT2: 'No More Old DRS',
+        aiB2: 'Standard Drag Reduction is replaced by Active Aero, allowing front and rear wings to flatten on straights.',
+        aiT3: 'Overtake Override Mode',
+        aiB3: "Chasing drivers within 1 second receive an extra electrical energy boost ('Manual Override') to attack."
+      },
+      '2022': {
+        puH: '80% ICE / 20% Electric',
+        puS: '1.6L V6 Turbo-Hybrid with 120 kW MGU-K and heat-recovery MGU-H.',
+        fuelH: 'E10 Renewable Blend',
+        fuelS: '10% sustainable ethanol fuel blend mandated across all power units.',
+        aeroH: 'Ground Effect Tunnels',
+        aeroS: 'Venturi underfloor tunnels paired with simplified over-body wings and rear-wing DRS.',
+        aiT1: 'Closer Wheel-to-Wheel Racing',
+        aiB1: 'Underfloor Venturi tunnels generate downforce cleanly from beneath the car, reducing turbulent dirty air for following cars.',
+        aiT2: 'Porpoising & Stiff Suspension',
+        aiB2: 'Cars run extremely low to the asphalt to seal the floor edges, requiring stiff suspension setups over kerbs and bumps.',
+        aiT3: '18-Inch Low-Profile Tires',
+        aiB3: 'Larger wheels with wheel covers reduce brake wake turbulence and demand precise thermal management in qualifying.'
+      },
+      '2014': {
+        puH: 'Twin-Recovery Hybrid',
+        puS: '1.6L V6 Turbo-Hybrid introducing dual MGU-K and MGU-H thermal recovery.',
+        fuelH: 'High-Efficiency Unleaded',
+        fuelS: '100 kg/hr fuel flow limit driving >50% thermal efficiency.',
+        aeroH: 'High-Downforce + DRS',
+        aeroS: 'Multi-element front wings, bargeboards, and Drag Reduction System zones.',
+        aiT1: 'Torque-Rich Turbo Power',
+        aiB1: 'Instant electric MGU-K torque fills turbo lag out of slow corners, making throttle modulation critical on exit.',
+        aiT2: 'Bargeboard Aero Complexity',
+        aiB2: 'Intricate carbon bargeboards channel front-tire wake around the sidepods, creating huge peak downforce in fast corners.',
+        aiT3: 'Fuel & Energy Harvesting',
+        aiB3: 'Teams manage a strict 110 kg race fuel allowance while MGU-H harvests exhaust heat continuously down straights.'
+      },
+      '2009': {
+        puH: '2.4L V8 + 60 kW KERS',
+        puS: '18,000 RPM naturally aspirated V8 paired with optional 6.7s/lap KERS boost.',
+        fuelH: 'Standard Race Fuel',
+        fuelS: 'No in-race refueling from 2010 onward; full race fuel load at start.',
+        aeroH: 'Slick Tires & Wide Wing',
+        aeroS: 'Return of slick tires with wider front wings and tall, narrow rear wings.',
+        aiT1: 'Screaming 18,000 RPM V8s',
+        aiB1: 'Lighter cars (~620–640 kg) with linear, high-revving V8 power delivery reward late braking and aggressive kerb riding.',
+        aiT2: 'Push-to-Pass KERS Button',
+        aiB2: 'Drivers manually trigger 80 hp of stored battery boost for 6.7 seconds per lap to defend or attack into braking zones.',
+        aiT3: 'Double Diffusers & Blown Floors',
+        aiB3: 'Clever underbody channels and exhaust-blown diffusers seal the rear of the car for massive cornering grip.'
+      }
+    };
+
+    const glossaryData = {
+      'mguk': {
+        title: 'MGU-K (Motor Generator Unit — Kinetic)',
+        body: 'Recovers kinetic energy under braking to charge the battery and deploys up to 350 kW (470 hp) directly to the rear wheels in 2026.'
+      },
+      'active-aero': {
+        title: 'Active Aerodynamics (X-Mode & Z-Mode)',
+        body: 'Drivers switch between Z-Mode (high downforce for corners) and X-Mode (flattened front and rear wings for minimum drag on straights).'
+      },
+      'points': {
+        title: 'Championship Points System',
+        body: 'Top 10 Grand Prix finishers score 25-18-15-12-10-8-6-4-2-1. Sprint weekends award 8-7-6-5-4-3-2-1 to the top 8.'
+      },
+      'override': {
+        title: 'Manual Override Mode',
+        body: 'Replaces traditional DRS for overtaking: when within 1 second of the car ahead, the trailing driver unlocks extra electrical deployment up to 337 km/h.'
+      }
+    };
+
+    const selector = document.getElementById('season-selector');
+    function updateEra(era) {
+      const d = eraData[era] || eraData['2026'];
+      document.getElementById('reg-pu-headline').textContent = d.puH;
+      document.getElementById('reg-pu-subtext').textContent = d.puS;
+      document.getElementById('reg-fuel-headline').textContent = d.fuelH;
+      document.getElementById('reg-fuel-subtext').textContent = d.fuelS;
+      document.getElementById('reg-aero-headline').textContent = d.aeroH;
+      document.getElementById('reg-aero-subtext').textContent = d.aeroS;
+      document.getElementById('ai-t1').textContent = d.aiT1;
+      document.getElementById('ai-b1').textContent = d.aiB1;
+      document.getElementById('ai-t2').textContent = d.aiT2;
+      document.getElementById('ai-b2').textContent = d.aiB2;
+      document.getElementById('ai-t3').textContent = d.aiT3;
+      document.getElementById('ai-b3').textContent = d.aiB3;
+      selector.value = era;
+    }
+    selector.addEventListener('change', (e) => updateEra(e.target.value));
+    document.querySelectorAll('.era-pill').forEach((btn) => {
+      btn.addEventListener('click', () => updateEra(btn.dataset.era));
+    });
+
+    const popover = document.getElementById('glossary-popover');
+    document.querySelectorAll('.glossary-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const item = glossaryData[chip.dataset.glossary];
+        if (!item) return;
+        document.getElementById('glossary-title').textContent = item.title;
+        document.getElementById('glossary-body').textContent = item.body;
+        popover.classList.remove('hidden');
+      });
+    });
+    document.getElementById('glossary-close').addEventListener('click', () => {
+      popover.classList.add('hidden');
+    });
+  </script>
+
+
+</body></html>

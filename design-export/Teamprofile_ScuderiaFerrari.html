@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3. Team Profile — Scuderia Ferrari HP</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'background': '#0B0E14',
+                        'surface': '#141923',
+                        'on-surface': '#F8FAFC',
+                        'surface-elevated': '#1A202C',
+                        'on-surface-elevated': '#F8FAFC',
+                        'border-subtle': '#1E2532',
+                        'primary': '#E10600',
+                        'on-primary': '#FFFFFF',
+                        'primary-container': '#410100',
+                        'on-primary-container': '#FFDAD4',
+                        'text-primary': '#F8FAFC',
+                        'text-secondary': '#94A3B8',
+                        'text-muted': '#64748B',
+                        'status-positive': '#22C55E',
+                        'status-negative': '#EF4444',
+                        'status-warning': '#F59E0B',
+                        'podium-gold': '#FACC15',
+                        'tire-soft': '#EF4444',
+                        'tire-medium': '#FACC15',
+                        'tire-hard': '#F8FAFC',
+                        'tire-inter': '#22C55E',
+                        'tire-wet': '#3B82F6',
+                        'team-mclaren': '#FF8000',
+                        'team-mercedes': '#27F4D2',
+                        'team-redbull': '#3671C6',
+                        'team-ferrari': '#E8002D',
+                        'team-aston': '#229971',
+                        'team-williams': '#64C4FF',
+                        'team-alpine': '#FF87BC',
+                        'team-rb': '#6692FF',
+                        'team-haas': '#B6BABD',
+                        'team-audi': '#F50537',
+                        'team-cadillac': '#D4AF37',
+                    },
+                    borderRadius: {
+                        'sm': '4px',
+                        'DEFAULT': '8px',
+                        'md': '10px',
+                        'lg': '12px',
+                        'xl': '16px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section': '40px',
+                        'page-margin': '24px',
+                    },
+                    fontFamily: {
+                        'display': ['"Space Grotesk"', 'sans-serif'],
+                        'headline': ['"Space Grotesk"', 'sans-serif'],
+                        'body': ['"Inter"', 'sans-serif'],
+                        'label': ['"Inter"', 'sans-serif'],
+                        'mono': ['"JetBrains Mono"', 'monospace'],
+                    },
+                    fontSize: {
+                        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+                        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+                        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+                        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+                        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+                        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+                        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+                        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+                    },
+                    transitionDuration: {
+                        'state-change': '120ms',
+                        'surface-enter': '200ms',
+                        'surface-exit': '150ms',
+                    },
+                    transitionDelay: {
+                        'state-change': '0ms',
+                        'surface-enter': '0ms',
+                        'surface-exit': '0ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'ease-out',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+                    },
+                },
+            },
+        };
+        if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+        rel="stylesheet">
+    <style>
+        .material-symbols-outlined {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-text-primary font-body">
+    <div class="min-h-[1024px] flex flex-col pb-20 md:pb-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <!-- Persistent Top Navigation Bar -->
+        <header class="sticky top-0 z-30 bg-surface border-b border-border-subtle">
+            <div class="max-w-7xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-4">
+                <a href="../overview/F1AnalyticsHubOverview.html" class="flex items-center gap-3 shrink-0">
+                    <svg class="w-7 h-7 text-primary" viewBox="0 0 32 24" fill="none" aria-hidden="true">
+                        <path d="M2 18L9 6H17L12 14H22L26 6H30L24 18H2Z" fill="currentColor"></path>
+                    </svg>
+                    <span class="font-headline text-headline-sm text-text-primary"
+                        data-design-text-token="headline-sm">F1 Analytics Hub</span>
+                </a>
+
+                <nav aria-label="Primary Navigation"
+                    class="hidden md:flex items-center gap-5 lg:gap-7 overflow-x-auto h-full">
+                    <a href="../overview/F1AnalyticsHubOverview.html"
+                        class="h-full inline-flex items-center border-b-2 border-transparent text-text-secondary hover:text-text-primary font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+                        <span data-design-text-token="label-lg">1. Overview</span>
+                    </a>
+                    <a href="../teams/ConstructorsDirectory.html"
+                        class="h-full inline-flex items-center border-b-2 border-transparent text-text-secondary hover:text-text-primary font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+                        <span data-design-text-token="label-lg">2. Teams</span>
+                    </a>
+                    <a href="../team-profile/ConstructorTeamProfile.html" aria-current="page"
+                        class="h-full inline-flex items-center border-b-2 border-primary text-text-primary font-label text-label-lg whitespace-nowrap">
+                        <span data-design-text-token="label-lg">3. Team Profile</span>
+                    </a>
+                    <a href="../driver-analytics/DriverWeekendReport.html"
+                        class="h-full inline-flex items-center border-b-2 border-transparent text-text-secondary hover:text-text-primary font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+                        <span data-design-text-token="label-lg">4. Driver Analytics</span>
+                    </a>
+                    <a href="../predict/RacePodiumPredictor.html"
+                        class="h-full inline-flex items-center border-b-2 border-transparent text-text-secondary hover:text-text-primary font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+                        <span data-design-text-token="label-lg">5. Predict</span>
+                    </a>
+                </nav>
+
+                <div class="flex items-center gap-2.5 shrink-0">
+                    <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot"
+                        role="status" aria-label="Live telemetry active"
+                        class="inline-block w-2 h-2 rounded-full bg-status-positive"></span>
+                    <span class="font-mono text-mono-sm text-text-secondary tabular-nums"
+                        data-design-text-token="mono-sm">2026 SEASON</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 w-full max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-8 flex flex-col gap-6">
+            <!-- Breadcrumb & Selectors -->
+            <section class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div class="flex flex-col gap-1">
+                    <a href="../teams/ConstructorsDirectory.html"
+                        class="inline-flex items-center gap-1.5 font-label text-label-md text-text-secondary hover:text-text-primary self-start">
+                        <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_back</span>
+                        <span data-design-text-token="label-md">Back to All Teams Grid</span>
+                    </a>
+                    <div class="flex items-center gap-3 mt-1">
+                        <span id="team-accent-bar" class="w-1.5 h-7 rounded-full bg-team-mercedes inline-block"></span>
+                        <h1 id="team-title" class="font-headline text-headline-lg text-text-primary"
+                            data-design-text-token="headline-lg">Scuderia Ferrari HP</h1>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <div class="flex items-center gap-2">
+                        <label for="profile-season" class="font-label text-label-md text-text-secondary"
+                            data-design-text-token="label-md">Season</label>
+                        <select id="profile-season"
+                            class="bg-surface-elevated border border-border-subtle rounded px-3 py-2 font-mono text-mono-md text-text-primary focus:border-primary focus:ring-0">
+                            <option value="2026" selected>2026</option>
+                            <option value="2025">2025</option>
+                            <option value="2024">2024</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <label for="profile-team" class="font-label text-label-md text-text-secondary"
+                            data-design-text-token="label-md">Team</label>
+                        <select id="profile-team"
+                            class="bg-surface-elevated border border-border-subtle rounded px-3 py-2 font-body text-body-md text-text-primary focus:border-primary focus:ring-0">
+                            <option value="mercedes">Mercedes-AMG PETRONAS Formula One Team</option>
+                            <option value="ferrari">Scuderia Ferrari HP</option>
+                            <option value="red-bull">Oracle Red Bull Racing</option>
+                            <option value="mclaren">McLaren Mastercard F1 Team</option>
+                            <option value="racing-bulls">Visa Cash App Racing Bulls F1 Team</option>
+                            <option value="alpine">BWT Alpine Formula One Team</option>
+                            <option value="haas">TGR Haas F1 Team</option>
+                            <option value="audi">Audi Revolut F1 Team</option>
+                            <option value="williams">Atlassian Williams F1 Team</option>
+                            <option value="aston-martin">Aston Martin Aramco Formula One Team</option>
+                            <option value="cadillac">Cadillac Formula 1 Team</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Team Summary KPIs (3 Columns) -->
+            <section aria-label="Team Summary KPIs" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated"
+                    class="bg-surface border border-border-subtle rounded-lg p-5 flex flex-col justify-between gap-2 h-full">
+                    <span class="font-label text-label-md text-text-secondary uppercase tracking-wider"
+                        data-design-text-token="label-md">Constructor Standing</span>
+                    <p id="kpi-wcc" class="font-mono text-mono-lg text-podium-gold tabular-nums"
+                        data-design-text-token="mono-lg">P2</p>
+                    <p id="kpi-wcc-sub" class="font-mono text-mono-sm text-text-secondary tabular-nums"
+                        data-design-text-token="mono-sm">736 Pts | 13 Wins | PU: Mercedes</p>
+                </article>
+
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated"
+                    class="bg-surface border border-border-subtle rounded-lg p-5 flex flex-col justify-between gap-2 h-full">
+                    <span class="font-label text-label-md text-text-secondary uppercase tracking-wider"
+                        data-design-text-token="label-md">Leadership &amp; Chassis</span>
+                    <p id="kpi-chassis" class="font-mono text-mono-lg text-text-primary tabular-nums"
+                        data-design-text-token="mono-lg">SF-26</p>
+                    <p id="kpi-principal" class="font-body text-body-sm text-text-secondary"
+                        data-design-text-token="body-sm">Team Principal: Toto Wolff | Base: Brackley, UK</p>
+                </article>
+
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated"
+                    class="bg-surface border border-border-subtle rounded-lg p-5 flex flex-col gap-3 h-full">
+                    <span class="font-label text-label-md text-text-secondary uppercase tracking-wider"
+                        data-design-text-token="label-md">Driver Lineup &amp; WDC Standings</span>
+                    <div id="kpi-drivers" class="flex flex-col gap-2">
+                        <div
+                            class="flex items-center justify-between gap-2 bg-surface-elevated rounded px-3 py-2 border border-border-subtle">
+                            <div>
+                                <p class="font-label text-label-md text-text-primary" data-design-text-token="label-md">
+                                    Kimi Antonelli #12</p>
+                                <p class="font-mono text-mono-sm text-text-secondary tabular-nums"
+                                    data-design-text-token="mono-sm">P1 (442 pts • World Champion)</p>
+                            </div>
+                            <a href="../driver-analytics/DriverWeekendReport.html?year=2026&amp;gp=r01&amp;driver=ANT"
+                                class="font-label text-label-sm text-text-primary underline decoration-primary underline-offset-4 hover:opacity-85"
+                                data-design-text-token="label-sm">View P4 Report -&gt;</a>
+                        </div>
+                        <div
+                            class="flex items-center justify-between gap-2 bg-surface-elevated rounded px-3 py-2 border border-border-subtle">
+                            <div>
+                                <p class="font-label text-label-md text-text-primary" data-design-text-token="label-md">
+                                    George Russell #63</p>
+                                <p class="font-mono text-mono-sm text-text-secondary tabular-nums"
+                                    data-design-text-token="mono-sm">P3 (294 pts)</p>
+                            </div>
+                            <a href="../driver-analytics/DriverWeekendReport.html?year=2026&amp;gp=r01&amp;driver=RUS"
+                                class="font-label text-label-sm text-text-primary underline decoration-primary underline-offset-4 hover:opacity-85"
+                                data-design-text-token="label-sm">View P4 Report -&gt;</a>
+                        </div>
+                    </div>
+                </article>
+            </section>
+
+            <!-- Dual Car Showcase -->
+            <section aria-label="Dual Car Showcase" id="dual-car-showcase"
+                class="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+                <article class="bg-surface border border-border-subtle rounded-lg overflow-hidden flex flex-col">
+                    <div class="px-5 py-3.5 border-b border-border-subtle flex items-center justify-between gap-2">
+                        <h2 id="car1-title" class="font-headline text-headline-sm text-text-primary"
+                            data-design-text-token="headline-sm">Car #12 (Kimi Antonelli)</h2>
+                        <span
+                            class="px-2.5 py-0.5 rounded-full bg-surface-elevated border border-border-subtle font-label text-label-sm text-text-secondary"
+                            data-design-text-token="label-sm">Black T-Cam</span>
+                    </div>
+                    <div id="car1-visual" class="h-44 bg-background flex items-center justify-center p-4"></div>
+                    <div
+                        class="px-5 py-3 bg-surface-elevated border-t border-border-subtle flex items-center justify-between">
+                        <span id="car1-stats" class="font-mono text-mono-md text-text-primary tabular-nums"
+                            data-design-text-token="mono-md">8 Wins | 442 Pts</span>
+                        <span id="car1-chassis" class="font-label text-label-sm text-text-secondary"
+                            data-design-text-token="label-sm">F1 W17-01</span>
+                    </div>
+                </article>
+
+                <article class="bg-surface border border-border-subtle rounded-lg overflow-hidden flex flex-col">
+                    <div class="px-5 py-3.5 border-b border-border-subtle flex items-center justify-between gap-2">
+                        <h2 id="car2-title" class="font-headline text-headline-sm text-text-primary"
+                            data-design-text-token="headline-sm">Car #63 (George Russell)</h2>
+                        <span
+                            class="px-2.5 py-0.5 rounded-full bg-podium-gold/15 border border-podium-gold/40 font-label text-label-sm text-podium-gold"
+                            data-design-text-token="label-sm">Yellow T-Cam</span>
+                    </div>
+                    <div id="car2-visual" class="h-44 bg-background flex items-center justify-center p-4"></div>
+                    <div
+                        class="px-5 py-3 bg-surface-elevated border-t border-border-subtle flex items-center justify-between">
+                        <span id="car2-stats" class="font-mono text-mono-md text-text-primary tabular-nums"
+                            data-design-text-token="mono-md">5 Wins | 294 Pts</span>
+                        <span id="car2-chassis" class="font-label text-label-sm text-text-secondary"
+                            data-design-text-token="label-sm">F1 W17-02</span>
+                    </div>
+                </article>
+            </section>
+
+            <!-- Team Lineage & Ownership Timeline -->
+            <section aria-labelledby="lineage-heading"
+                class="bg-surface border border-border-subtle rounded-lg p-5 flex flex-col gap-4">
+                <h2 id="lineage-heading" class="font-headline text-headline-sm text-text-primary"
+                    data-design-text-token="headline-sm">Team Lineage &amp; Ownership Timeline</h2>
+                <div id="lineage-nodes" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+            </section>
+
+            <!-- Master-Detail Race Engineering Log (35% / 65%) -->
+            <section aria-labelledby="race-log-heading" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                <!-- Left 35% (5 cols on 12-col grid) -->
+                <div class="lg:col-span-5 bg-surface border border-border-subtle rounded-lg overflow-hidden">
+                    <header class="px-5 py-4 border-b border-border-subtle bg-surface-elevated">
+                        <h2 id="race-log-heading" class="font-headline text-headline-sm text-text-primary"
+                            data-design-text-token="headline-sm">2026 Season Race Schedule &amp; Results (23 Rounds)
+                        </h2>
+                    </header>
+                    <div id="gp-list" class="divide-y divide-border-subtle max-h-[520px] overflow-y-auto"></div>
+                </div>
+
+                <!-- Right 65% (7 cols) -->
+                <div class="lg:col-span-7 bg-surface border border-border-subtle rounded-lg p-6 flex flex-col gap-5">
+                    <header
+                        class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-border-subtle">
+                        <div>
+                            <span class="font-mono text-mono-sm text-text-secondary"
+                                data-design-text-token="mono-sm">SELECTED GP ENGINEERING DRAWER</span>
+                            <h3 id="drawer-gp-title" class="font-headline text-headline-md text-text-primary mt-0.5"
+                                data-design-text-token="headline-md">R01 — Australian Grand Prix</h3>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" id="prev-gp"
+                                class="px-3 py-1.5 rounded bg-surface-elevated border border-border-subtle hover:border-primary font-label text-label-sm text-text-primary transition-colors duration-state-change">&lt;
+                                Prev GP</button>
+                            <button type="button" id="next-gp"
+                                class="px-3 py-1.5 rounded bg-surface-elevated border border-border-subtle hover:border-primary font-label text-label-sm text-text-primary transition-colors duration-state-change">Next
+                                GP &gt;</button>
+                        </div>
+                    </header>
+
+                    <div class="grid grid-cols-1 gap-4">
+                        <div class="bg-surface-elevated border border-border-subtle rounded p-4">
+                            <h4 class="font-label text-label-md text-text-primary mb-1"
+                                data-design-text-token="label-md">Car Upgrades &amp; Technical Changes</h4>
+                            <p id="drawer-upgrades" class="font-body text-body-sm text-text-secondary"
+                                data-design-text-token="body-sm"></p>
+                        </div>
+                        <div class="bg-surface-elevated border border-border-subtle rounded p-4">
+                            <h4 class="font-label text-label-md text-text-primary mb-1"
+                                data-design-text-token="label-md">Race Strategy &amp; Pit Stops</h4>
+                            <p id="drawer-strategy" class="font-body text-body-sm text-text-secondary"
+                                data-design-text-token="body-sm"></p>
+                        </div>
+                        <div class="bg-surface-elevated border border-border-subtle rounded p-4">
+                            <h4 class="font-label text-label-md text-text-primary mb-1"
+                                data-design-text-token="label-md">Incidents &amp; Controversies</h4>
+                            <p id="drawer-incidents" class="font-body text-body-sm text-text-secondary"
+                                data-design-text-token="body-sm"></p>
+                        </div>
+                        <div class="bg-background border border-primary rounded-lg p-4 flex flex-col gap-3">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary text-lg"
+                                    aria-hidden="true">auto_awesome</span>
+                                <h4 class="font-label text-label-md text-text-primary"
+                                    data-design-text-token="label-md">AI Friendly Explanation</h4>
+                            </div>
+                            <p id="drawer-ai" class="font-body text-body-sm text-text-secondary"
+                                data-design-text-token="body-sm"></p>
+                            <a id="drawer-p4-link"
+                                href="../driver-analytics/DriverWeekendReport.html?year=2026&amp;gp=r01&amp;driver=ANT"
+                                class="self-start font-label text-label-md text-text-primary underline decoration-primary underline-offset-4 hover:opacity-85"
+                                data-design-text-token="label-md">Open Full Driver Telemetry in Page 4 -&gt;</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Mobile Sticky Bottom Tab Bar -->
+        <nav aria-label="Mobile Navigation"
+            class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-surface border-t border-border-subtle grid grid-cols-5 h-16">
+            <a href="../overview/F1AnalyticsHubOverview.html"
+                class="flex flex-col items-center justify-center gap-0.5 text-text-secondary">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">home</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Overview</span>
+            </a>
+            <a href="../teams/ConstructorsDirectory.html"
+                class="flex flex-col items-center justify-center gap-0.5 text-text-secondary">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">groups</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Teams</span>
+            </a>
+            <a href="../team-profile/ConstructorTeamProfile.html" aria-current="page"
+                class="flex flex-col items-center justify-center gap-0.5 text-text-primary border-t-2 border-primary">
+                <span class="material-symbols-outlined text-xl text-primary" aria-hidden="true">garage</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+            </a>
+            <a href="../driver-analytics/DriverWeekendReport.html"
+                class="flex flex-col items-center justify-center gap-0.5 text-text-secondary">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">analytics</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Driver</span>
+            </a>
+            <a href="../predict/RacePodiumPredictor.html"
+                class="flex flex-col items-center justify-center gap-0.5 text-text-secondary">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">emoji_events</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Predict</span>
+            </a>
+        </nav>
+    </div>
+
+    <script>
+        const CALENDAR_2026 = [
+            ['r01', 'Australian GP'], ['r02', 'Chinese GP'], ['r03', 'Japanese GP'], ['r04', 'Bahrain GP'],
+            ['r05', 'Saudi Arabian GP'], ['r06', 'Miami GP'], ['r07', 'Emilia Romagna GP'], ['r08', 'Monaco GP'],
+            ['r09', 'Spanish GP'], ['r10', 'Canadian GP'], ['r11', 'Austrian GP'], ['r12', 'British GP'],
+            ['r13', 'Belgian GP'], ['r14', 'Hungarian GP'], ['r15', 'Dutch GP'], ['r16', 'Italian GP'],
+            ['r17', 'Azerbaijan GP'], ['r18', 'Singapore GP'], ['r19', 'United States GP'], ['r20', 'Mexico City GP'],
+            ['r21', 'São Paulo GP'], ['r22', 'Las Vegas GP'], ['r23', 'Abu Dhabi GP']
+        ];
+
+        const TEAMS_DATA = {
+            'mercedes': {
+                name: 'Mercedes-AMG PETRONAS Formula One Team', color: '#27F4D2', wcc: 'P1', points: 736, wins: 13,
+                principal: 'Toto Wolff', chassis: 'F1 W17', pu: 'Mercedes', base: 'Brackley, UK',
+                d1: { name: 'Kimi Antonelli', num: '12', code: 'ANT', wdc: 'P1 (442 pts • World Champion)', stats: '8 Wins | 442 Pts' },
+                d2: { name: 'George Russell', num: '63', code: 'RUS', wdc: 'P3 (294 pts)', stats: '5 Wins | 294 Pts' },
+                lineage: ['1954–1955: Daimler-Benz AG', '1970–2009: Tyrrell / BAR / Honda / Brawn GP', '2010–Present: Mercedes-AMG Petronas'],
+                highlights: {
+                    r01: { res: 'ANT P1 • RUS P2', ai: 'Dominant 1-2 launch in Melbourne powered by seamless 50/50 hybrid energy deployment and X-Mode straight-line efficiency.' },
+                    r20: { res: 'ANT P1 • RUS P3', ai: 'Kimi Antonelli clinched the 2026 World Drivers\' Championship in Mexico City with a controlled one-stop victory.' },
+                    r21: { res: 'ANT P2 • RUS P1', ai: 'Mercedes sealed their 9th World Constructors\' Championship at Interlagos with a commanding double podium.' }
+                },
+                baseFinish: ['P1', 'P3']
+            },
+            'ferrari': {
+                name: 'Scuderia Ferrari HP', color: '#E8002D', wcc: 'P2', points: 545, wins: 2,
+                principal: 'Frédéric Vasseur', chassis: 'SF-26', pu: 'Ferrari', base: 'Maranello, Italy',
+                d1: { name: 'Lewis Hamilton', num: '44', code: 'HAM', wdc: 'P5 (283 pts)', stats: '1 Win | 283 Pts' },
+                d2: { name: 'Charles Leclerc', num: '16', code: 'LEC', wdc: 'P6 (262 pts)', stats: '1 Win | 262 Pts' },
+                lineage: ['1950–Present: Scuderia Ferrari (Longest-standing F1 constructor)'],
+                highlights: {
+                    r08: { res: 'LEC P2 • HAM P3', ai: 'SF-26 mechanical traction out of slow corners delivered a strong double podium on the streets of Monaco.' },
+                    r16: { res: 'HAM P2 • LEC P3', ai: 'Strong straight-line efficiency in X-Mode powered a celebratory double podium in front of the Tifosi at Monza.' }
+                },
+                baseFinish: ['P3', 'P4']
+            },
+            'red-bull': {
+                name: 'Oracle Red Bull Racing', color: '#3671C6', wcc: 'P3', points: 485, wins: 5,
+                principal: 'Laurent Mekies', chassis: 'RB22', pu: 'Red Bull Ford', base: 'Milton Keynes, UK',
+                d1: { name: 'Max Verstappen', num: '3', code: 'VER', wdc: 'P2 (341 pts)', stats: '5 Wins | 341 Pts' },
+                d2: { name: 'Isack Hadjar', num: '6', code: 'HAD', wdc: 'P8 (130 pts)', stats: '0 Wins | 130 Pts' },
+                lineage: ['1997–2004: Stewart Grand Prix / Jaguar Racing', '2005–Present: Red Bull Racing (2026 debut of Red Bull Ford Powertrains)'],
+                highlights: {
+                    r23: { res: 'VER P1 • HAD P6', ai: 'Max Verstappen won the Abu Dhabi finale under the lights, edging McLaren by 1 point (485 vs 484) for P3 in the WCC.' }
+                },
+                baseFinish: ['P2', 'P7']
+            },
+            'mclaren': {
+                name: 'McLaren Mastercard F1 Team', color: '#FF8000', wcc: 'P4', points: 484, wins: 3,
+                principal: 'Andrea Stella', chassis: 'MCL40', pu: 'Mercedes', base: 'Woking, UK',
+                d1: { name: 'Lando Norris', num: '1', code: 'NOR', wdc: 'P4 (284 pts)', stats: '2 Wins | 284 Pts' },
+                d2: { name: 'Oscar Piastri', num: '81', code: 'PIA', wdc: 'P7 (200 pts)', stats: '1 Win | 200 Pts' },
+                lineage: ['1966–1980: Bruce McLaren Motor Racing', '1981–2016: McLaren International', '2017–Present: McLaren Racing'],
+                highlights: {
+                    r23: { res: 'PIA P2 • NOR P4', ai: 'Oscar Piastri took P2 in the Abu Dhabi finale as McLaren finished just 1 point behind Red Bull in the Constructors\' battle.' }
+                },
+                baseFinish: ['P4', 'P5']
+            },
+            'racing-bulls': {
+                name: 'Visa Cash App Racing Bulls F1 Team', color: '#6692FF', wcc: 'P5', points: 116, wins: 0,
+                principal: 'Alan Permane', chassis: 'VCARB 03', pu: 'Red Bull Ford', base: 'Faenza, Italy',
+                d1: { name: 'Liam Lawson', num: '30', code: 'LAW', wdc: 'P9 (91 pts)', stats: '0 Wins | 91 Pts' },
+                d2: { name: 'Arvid Lindblad', num: '41', code: 'LIN', wdc: 'P11 (38 pts)', stats: '0 Wins | 38 Pts' },
+                lineage: ['1985–2005: Minardi', '2006–2019: Scuderia Toro Rosso', '2020–2023: Scuderia AlphaTauri', '2024–Present: Racing Bulls'],
+                highlights: {
+                    r01: { res: 'LAW P7 • LIN P10', ai: 'Top midfield constructor; rookie Arvid Lindblad scored points on debut in Melbourne.' }
+                },
+                baseFinish: ['P8', 'P10']
+            },
+            'alpine': {
+                name: 'BWT Alpine Formula One Team', color: '#FF87BC', wcc: 'P6', points: 89, wins: 0,
+                principal: 'Oliver Oakes', chassis: 'A526', pu: 'Mercedes', base: 'Enstone, UK',
+                d1: { name: 'Pierre Gasly', num: '10', code: 'GAS', wdc: 'P10 (54 pts)', stats: '0 Wins | 54 Pts' },
+                d2: { name: 'Franco Colapinto', num: '43', code: 'COL', wdc: 'P12 (35 pts)', stats: '0 Wins | 35 Pts' },
+                lineage: ['1981–2001: Toleman / Benetton', '2002–2015: Renault / Lotus F1', '2016–2020: Renault', '2021–Present: Alpine (Mercedes PU in 2026)'],
+                highlights: {
+                    r12: { res: 'GAS P6 • COL P9', ai: 'Major step forward in 2026 after transitioning to Mercedes customer power units.' }
+                },
+                baseFinish: ['P9', 'P11']
+            },
+            'haas': {
+                name: 'TGR Haas F1 Team', color: '#B6BABD', wcc: 'P7', points: 32, wins: 0,
+                principal: 'Ayao Komatsu', chassis: 'VF-26', pu: 'Ferrari', base: 'Kannapolis, USA / Banbury, UK',
+                d1: { name: 'Oliver Bearman', num: '87', code: 'BEA', wdc: 'P13 (24 pts)', stats: '0 Wins | 24 Pts' },
+                d2: { name: 'Esteban Ocon', num: '31', code: 'OCO', wdc: 'P17 (7 pts)', stats: '0 Wins | 7 Pts' },
+                lineage: ['2016–2025: Haas F1 Team', '2026–Present: TGR Haas F1 Team (Toyota Gazoo Racing partnership)'],
+                highlights: {
+                    r23: { res: 'BEA P8 • OCO P12', ai: 'Beat Audi by 3 points in the Abu Dhabi finale to secure P7 in the Constructors\' Championship.' }
+                },
+                baseFinish: ['P11', 'P14']
+            },
+            'audi': {
+                name: 'Audi Revolut F1 Team', color: '#F50537', wcc: 'P8', points: 29, wins: 0,
+                principal: 'Jonathan Wheatley', chassis: 'R26', pu: 'Audi', base: 'Hinwil, Switzerland / Neuburg, Germany',
+                d1: { name: 'Gabriel Bortoleto', num: '5', code: 'BOR', wdc: 'P14 (15 pts)', stats: '0 Wins | 15 Pts' },
+                d2: { name: 'Nico Hülkenberg', num: '27', code: 'HUL', wdc: 'P15 (14 pts)', stats: '0 Wins | 14 Pts' },
+                lineage: ['1993–2018: Sauber', '2019–2023: Alfa Romeo Racing', '2024–2025: Kick Sauber', '2026–Present: Audi F1 Works Team'],
+                highlights: {
+                    r14: { res: 'BOR P9 • HUL P10', ai: 'Debut season for Audi\'s works power unit in Hinwil/Neuburg; double-points finishes in mid-season European rounds.' }
+                },
+                baseFinish: ['P12', 'P13']
+            },
+            'williams': {
+                name: 'Atlassian Williams F1 Team', color: '#64C4FF', wcc: 'P9', points: 16, wins: 0,
+                principal: 'James Vowles', chassis: 'FW48', pu: 'Mercedes', base: 'Grove, UK',
+                d1: { name: 'Carlos Sainz', num: '55', code: 'SAI', wdc: 'P16 (11 pts)', stats: '0 Wins | 11 Pts' },
+                d2: { name: 'Alexander Albon', num: '23', code: 'ALB', wdc: 'P19 (5 pts)', stats: '0 Wins | 5 Pts' },
+                lineage: ['1977–Present: Williams Grand Prix Engineering'],
+                highlights: {
+                    r16: { res: 'SAI P8 • ALB P10', ai: 'Strong straight-line speed at Monza and Baku; scored 16 points across high-speed circuits.' }
+                },
+                baseFinish: ['P13', 'P15']
+            },
+            'aston-martin': {
+                name: 'Aston Martin Aramco Formula One Team', color: '#229971', wcc: 'P10', points: 7, wins: 0,
+                principal: 'Adrian Newey', chassis: 'AMR26', pu: 'Honda', base: 'Silverstone, UK',
+                d1: { name: 'Fernando Alonso', num: '14', code: 'ALO', wdc: 'P18 (7 pts)', stats: '0 Wins | 7 Pts' },
+                d2: { name: 'Lance Stroll', num: '18', code: 'STR', wdc: 'P22 (0 pts)', stats: '0 Wins | 0 Pts' },
+                lineage: ['1991–2005: Jordan', '2006–2008: Midland / Spyker', '2009–2018: Force India', '2019–2020: Racing Point', '2021–Present: Aston Martin (2026 Honda works)'],
+                highlights: {
+                    r03: { res: 'ALO P9 • STR P16', ai: 'Transition year under Adrian Newey and new Honda works power unit integration.' }
+                },
+                baseFinish: ['P14', 'P17']
+            },
+            'cadillac': {
+                name: 'Cadillac Formula 1 Team', color: '#FFD700', wcc: 'P11', points: 0, wins: 0,
+                principal: 'Graeme Lowdon', chassis: 'MAC-26', pu: 'Ferrari', base: 'Fishers, USA / Silverstone, UK',
+                d1: { name: 'Valtteri Bottas', num: '77', code: 'BOT', wdc: 'P23 (0 pts)', stats: '0 Wins | 0 Pts' },
+                d2: { name: 'Sergio Pérez', num: '11', code: 'PER', wdc: 'P24 (0 pts)', stats: '0 Wins | 0 Pts' },
+                lineage: ['2026–Present: TWG Cadillac Formula 1 Team (11th grid entry debut)'],
+                highlights: {
+                    r01: { res: 'BOT P15 • PER P16', ai: 'Inaugural season as F1\'s 11th constructor, completing full race distances across 23 rounds with veteran lineup Bottas & Pérez.' }
+                },
+                baseFinish: ['P16', 'P18']
+            }
+        };
+
+        function renderCarSvg(color, num, tcamColor) {
+            return `
+        <svg viewBox="0 0 360 110" class="w-full h-full max-h-36" role="img" aria-label="F1 Car #${num} side profile">
+          <rect x="172" y="20" width="14" height="5" rx="2" fill="${tcamColor}"/>
+          <path d="M40 72 L95 70 L135 50 L215 48 L265 62 L320 68 L325 76 L285 78 L42 78 Z" fill="${color}"/>
+          <path d="M138 52 L175 34 L212 48 Z" fill="#141923" stroke="${color}" stroke-width="2"/>
+          <path d="M25 56 L45 56 L48 76 L28 76 Z" fill="#1A202C" stroke="${color}" stroke-width="1.5"/>
+          <path d="M312 68 L340 72 L338 78 L310 78 Z" fill="#1A202C" stroke="${color}" stroke-width="1.5"/>
+          <circle cx="88" cy="78" r="18" fill="#0B0E14" stroke="#94A3B8" stroke-width="3"/>
+          <circle cx="88" cy="78" r="8" fill="#1E2532"/>
+          <circle cx="278" cy="78" r="17" fill="#0B0E14" stroke="#94A3B8" stroke-width="3"/>
+          <circle cx="278" cy="78" r="8" fill="#1E2532"/>
+          <text x="168" y="68" fill="#0B0E14" font-family="JetBrains Mono" font-weight="700" font-size="14">#${num}</text>
+        </svg>
+      `;
+        }
+
+        let currentTeamId = 'ferrari';
+        let currentRoundIdx = 0;
+
+        const DEFAULT_TEAM_ID = 'ferrari';
+        const TEAM_PAGES = {
+            'mercedes': 'ConstructorTeamProfile.html',
+            'ferrari': 'FerrariProfile.html',
+            'red-bull': 'RedBullProfile.html',
+            'mclaren': 'McLarenProfile.html',
+            'racing-bulls': 'RacingBullsProfile.html',
+            'alpine': 'AlpineProfile.html',
+            'haas': 'HaasProfile.html',
+            'audi': 'AudiProfile.html',
+            'williams': 'WilliamsProfile.html',
+            'aston-martin': 'AstonMartinProfile.html',
+            'cadillac': 'CadillacProfile.html'
+        };
+
+        function getInitialTeamId() {
+            const params = new URLSearchParams(window.location.search);
+            const qTeam = params.get('team');
+            if (qTeam && TEAMS_DATA[qTeam]) return qTeam;
+            return DEFAULT_TEAM_ID;
+        }
+
+        function selectRound(idx) {
+            currentRoundIdx = idx;
+            const t = TEAMS_DATA[currentTeamId];
+            const [rId, gpName] = CALENDAR_2026[idx];
+            const hl = t.highlights[rId];
+            document.getElementById('drawer-gp-title').textContent = `${rId.toUpperCase()} — ${gpName}`;
+            document.getElementById('drawer-upgrades').textContent = `${t.chassis} aero package tuned for ${gpName} downforce & cooling requirements (${t.pu} PU mapping).`;
+            document.getElementById('drawer-strategy').textContent = `2-stop / 1-stop race execution for ${t.d1.name} & ${t.d2.name}; pit crew target <2.4s.`;
+            document.getElementById('drawer-incidents').textContent = hl ? 'Key championship milestone recorded — see AI summary below.' : 'Clean race execution; zero FIA sporting penalties.';
+            document.getElementById('drawer-ai').textContent = hl ? hl.ai : `${t.name} executed a disciplined ${gpName} weekend with ${t.chassis}, optimizing X-Mode deployment and tire thermal management.`;
+            const p4Link = document.getElementById('drawer-p4-link');
+            p4Link.href = `../driver-analytics/DriverWeekendReport.html?year=2026&gp=${rId}&driver=${t.d1.code}`;
+
+            document.querySelectorAll('.gp-row').forEach((row, i) => {
+                const active = i === idx;
+                row.classList.toggle('bg-surface-elevated', active);
+                row.classList.toggle('border-l-2', active);
+                row.classList.toggle('border-primary', active);
+            });
+        }
+
+        function renderTeam(teamId) {
+            if (!TEAMS_DATA[teamId]) teamId = DEFAULT_TEAM_ID;
+            currentTeamId = teamId;
+
+            const t = TEAMS_DATA[teamId];
+            document.title = `3. Team Profile — ${t.name}`;
+            document.getElementById('profile-team').value = teamId;
+            document.getElementById('team-accent-bar').style.backgroundColor = t.color;
+            document.getElementById('team-title').textContent = t.name;
+            document.getElementById('kpi-wcc').textContent = t.wcc;
+            document.getElementById('kpi-wcc-sub').textContent = `${t.points} Pts | ${t.wins} Wins | PU: ${t.pu}`;
+            document.getElementById('kpi-chassis').textContent = t.chassis;
+            document.getElementById('kpi-principal').textContent = `Team Principal: ${t.principal} | Base: ${t.base}`;
+
+            document.getElementById('kpi-drivers').innerHTML = [t.d1, t.d2].map((d) => `
+        <div class="flex items-center justify-between gap-2 bg-surface-elevated rounded px-3 py-2 border border-border-subtle">
+          <div>
+            <p class="font-label text-label-md text-text-primary">${d.name} #${d.num}</p>
+            <p class="font-mono text-mono-sm text-text-secondary tabular-nums">${d.wdc}</p>
+          </div>
+          <a href="../driver-analytics/DriverWeekendReport.html?year=2026&gp=r01&driver=${d.code}" class="font-label text-label-sm text-text-primary underline decoration-primary underline-offset-4 hover:opacity-85">View P4 Report -&gt;</a>
+        </div>
+      `).join('');
+
+            document.getElementById('car1-title').textContent = `Car #${t.d1.num} (${t.d1.name})`;
+            document.getElementById('car1-visual').innerHTML = renderCarSvg(t.color, t.d1.num, '#0B0E14');
+            document.getElementById('car1-stats').textContent = t.d1.stats;
+            document.getElementById('car1-chassis').textContent = `${t.chassis}-01`;
+
+            document.getElementById('car2-title').textContent = `Car #${t.d2.num} (${t.d2.name})`;
+            document.getElementById('car2-visual').innerHTML = renderCarSvg(t.color, t.d2.num, '#FACC15');
+            document.getElementById('car2-stats').textContent = t.d2.stats;
+            document.getElementById('car2-chassis').textContent = `${t.chassis}-02`;
+
+            const lineageEl = document.getElementById('lineage-nodes');
+            lineageEl.className = `grid grid-cols-1 md:grid-cols-${Math.min(t.lineage.length, 4)} gap-4`;
+            lineageEl.innerHTML = t.lineage.map((item, i) => {
+                const [era, desc] = item.split(': ');
+                const isLast = i === t.lineage.length - 1;
+                return `
+          <div class="bg-surface-elevated border ${isLast ? 'border-primary' : 'border-border-subtle'} rounded p-4 flex flex-col gap-1">
+            <span class="font-mono text-mono-sm text-text-secondary">${era}</span>
+            <span class="font-label text-label-md text-text-primary">${desc || ''}</span>
+          </div>
+        `;
+            }).join('');
+
+            const gpList = document.getElementById('gp-list');
+            gpList.innerHTML = CALENDAR_2026.map(([rId, gpName], i) => {
+                const hl = t.highlights[rId];
+                const resText = hl ? hl.res : `${t.d1.code} ${t.baseFinish[0]} • ${t.d2.code} ${t.baseFinish[1]}`;
+                return `
+          <button type="button" data-idx="${i}" class="gp-row w-full text-left px-5 py-3 hover:bg-surface-elevated/60 flex items-center justify-between gap-3 transition-colors duration-state-change">
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-mono-sm text-text-secondary tabular-nums">${rId.toUpperCase()}</span>
+              <span class="font-label text-label-md text-text-primary">${gpName}</span>
+            </div>
+            <span class="font-mono text-mono-sm ${hl ? 'text-podium-gold' : 'text-text-secondary'} tabular-nums">${resText}</span>
+          </button>
+        `;
+            }).join('');
+
+            gpList.querySelectorAll('.gp-row').forEach((row) => {
+                row.addEventListener('click', () => selectRound(Number(row.dataset.idx)));
+            });
+            selectRound(0);
+        }
+
+        document.getElementById('profile-team').addEventListener('change', (e) => {
+            const val = e.target.value;
+            renderTeam(val);
+            if (TEAM_PAGES[val] && TEAM_PAGES[val] !== TEAM_PAGES[DEFAULT_TEAM_ID]) {
+                window.location.href = TEAM_PAGES[val];
+            }
+        });
+        document.getElementById('prev-gp').addEventListener('click', () => selectRound((currentRoundIdx - 1 + CALENDAR_2026.length) % CALENDAR_2026.length));
+        document.getElementById('next-gp').addEventListener('click', () => selectRound((currentRoundIdx + 1) % CALENDAR_2026.length));
+
+        renderTeam(getInitialTeamId());
+    </script>
+
+
+</body>
+
+</html>

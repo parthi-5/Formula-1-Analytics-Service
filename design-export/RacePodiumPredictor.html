@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5. Predict — Race Podium Predictor</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'background': '#0B0E14',
+                        'surface': '#141923',
+                        'on-surface': '#F8FAFC',
+                        'surface-elevated': '#1A202C',
+                        'on-surface-elevated': '#F8FAFC',
+                        'border-subtle': '#1E2532',
+                        'primary': '#E10600',
+                        'on-primary': '#FFFFFF',
+                        'primary-container': '#410100',
+                        'on-primary-container': '#FFDAD4',
+                        'text-primary': '#F8FAFC',
+                        'text-secondary': '#94A3B8',
+                        'text-muted': '#64748B',
+                        'status-positive': '#22C55E',
+                        'status-negative': '#EF4444',
+                        'status-warning': '#F59E0B',
+                        'podium-gold': '#FACC15',
+                        'tire-soft': '#EF4444',
+                        'tire-medium': '#FACC15',
+                        'tire-hard': '#F8FAFC',
+                        'tire-inter': '#22C55E',
+                        'tire-wet': '#3B82F6',
+                        'team-mclaren': '#FF8000',
+                        'team-mercedes': '#27F4D2',
+                        'team-redbull': '#3671C6',
+                        'team-ferrari': '#E8002D',
+                        'team-aston': '#229971',
+                        'team-williams': '#64C4FF',
+                        'team-alpine': '#FF87BC',
+                        'team-rb': '#6692FF',
+                        'team-haas': '#B6BABD',
+                        'team-audi': '#F50537',
+                        'team-cadillac': '#D4AF37',
+                    },
+                    borderRadius: {
+                        'sm': '4px',
+                        'DEFAULT': '8px',
+                        'md': '10px',
+                        'lg': '12px',
+                        'xl': '16px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section': '40px',
+                        'page-margin': '24px',
+                    },
+                    fontFamily: {
+                        'display': ['"Space Grotesk"', 'sans-serif'],
+                        'headline': ['"Space Grotesk"', 'sans-serif'],
+                        'body': ['"Inter"', 'sans-serif'],
+                        'label': ['"Inter"', 'sans-serif'],
+                        'mono': ['"JetBrains Mono"', 'monospace'],
+                    },
+                    fontSize: {
+                        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+                        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+                        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+                        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+                        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+                        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+                        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+                        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+                    },
+                    transitionDuration: {
+                        'state-change': '120ms',
+                        'surface-enter': '200ms',
+                        'surface-exit': '150ms',
+                    },
+                    transitionDelay: {
+                        'state-change': '0ms',
+                        'surface-enter': '0ms',
+                        'surface-exit': '0ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'ease-out',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+                    },
+                },
+            },
+        };
+        if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+        rel="stylesheet">
+    <style>
+        .material-symbols-outlined {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-text-primary font-body">
+    <div class="min-h-[1024px] flex flex-col pb-20 md:pb-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <!-- Persistent Top Navigation Bar -->
+        <header class="sticky top-0 z-30 bg-surface border-b border-border-subtle">
+            <div class="max-w-7xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-4">
+                <a href="../overview/F1AnalyticsHubOverview.html" class="flex items-center gap-3 shrink-0">
+                    <svg class="w-7 h-7 text-primary" viewBox="0 0 32 24" fill="none" aria-hidden="true">
+                        <path d="M2 18L9 6H17L12 14H22L26 6H30L24 18H2Z" fill="currentColor"></path>
+                    </svg>
+                    <span class="font-headline text-headline-sm text-text-primary"
+                        data-design-text-token="headline-sm">F1 Analytics Hub</span>
+                </a>
+
+                <nav aria-label="Primary Navigation"
+                    class="hidden md:flex items-center gap-5 lg:gap-7 overflow-x-auto h-full">
+                    <a href="../overview/F1AnalyticsHubOverview.html"
+                        class="h-full inline-flex items-center border-b-2 border-transparent text-text-secondary hover:text-text-primary font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+                        <span data-design-text-token="label-lg">1. Overview</span>
+                    </a>
+                    <a href="../teams/ConstructorsDirectory.html"
+                        class="h-full inline-flex items-center border-b-2 border-transparent text-text-secondary hover:text-text-primary font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+                        <span data-design-text-token="label-lg">2. Teams</span>
+                    </a>
+                    <a href="../team-profile/ConstructorTeamProfile.html"
+                        class="h-full inline-flex items-center border-b-2 border-transparent text-text-secondary hover:text-text-primary font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+                        <span data-design-text-token="label-lg">3. Team Profile</span>
+                    </a>
+                    <a href="../driver-analytics/DriverWeekendReport.html"
+                        class="h-full inline-flex items-center border-b-2 border-transparent text-text-secondary hover:text-text-primary font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+                        <span data-design-text-token="label-lg">4. Driver Analytics</span>
+                    </a>
+                    <a href="../predict/RacePodiumPredictor.html" aria-current="page"
+                        class="h-full inline-flex items-center border-b-2 border-primary text-text-primary font-label text-label-lg whitespace-nowrap">
+                        <span data-design-text-token="label-lg">5. Predict</span>
+                    </a>
+                </nav>
+
+                <div class="flex items-center gap-2.5 shrink-0">
+                    <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot"
+                        role="status" aria-label="Live telemetry active"
+                        class="inline-block w-2 h-2 rounded-full bg-status-positive"></span>
+                    <span class="font-mono text-mono-sm text-text-secondary tabular-nums"
+                        data-design-text-token="mono-sm">2026 SEASON</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 w-full max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-8 flex flex-col gap-6">
+            <!-- Predictor Control Banner -->
+            <section class="bg-surface border border-border-subtle rounded-xl p-6 flex flex-col gap-4">
+                <div>
+                    <span class="font-mono text-mono-sm text-status-positive uppercase"
+                        data-design-text-token="mono-sm">ML RACE SIMULATOR • XGBOOST + FASTF1</span>
+                    <h1 class="font-headline text-headline-lg text-text-primary mt-1"
+                        data-design-text-token="headline-lg">
+                        Upcoming: 2026 Abu Dhabi Grand Prix - Yas Marina Circuit
+                    </h1>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-border-subtle">
+                    <div role="group" aria-label="Prediction Model Mode"
+                        class="inline-flex flex-wrap p-1 rounded-lg bg-background border border-border-subtle">
+                        <button type="button" data-mode="pre"
+                            class="mode-btn px-3 py-1.5 rounded bg-surface-elevated text-text-primary font-label text-label-sm whitespace-nowrap">
+                            Mode A: Pre-Weekend (&lt;50 KB)
+                        </button>
+                        <button type="button" data-mode="post"
+                            class="mode-btn px-3 py-1.5 rounded text-text-secondary hover:text-text-primary font-label text-label-sm whitespace-nowrap">
+                            Mode B: Post-Qualifying Live
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <label for="weather-condition" class="font-label text-label-md text-text-secondary"
+                            data-design-text-token="label-md">Weather</label>
+                        <select id="weather-condition"
+                            class="bg-surface-elevated border border-border-subtle rounded px-3 py-2 font-body text-body-md text-text-primary focus:border-primary focus:ring-0">
+                            <option value="dry" selected>Dry / Clear</option>
+                            <option value="mixed">Mixed</option>
+                            <option value="wet">Wet</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Predicted Podium Stage -->
+            <section aria-labelledby="podium-stage-heading" class="flex flex-col gap-4">
+                <h2 id="podium-stage-heading" class="font-headline text-headline-md text-text-primary"
+                    data-design-text-token="headline-md">Predicted Podium Stage</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+                    <!-- P2 (Left on Desktop, 2nd on Mobile) -->
+                    <article
+                        class="order-2 md:order-1 bg-surface border border-border-subtle rounded-lg overflow-hidden">
+                        <div id="p2-bar" class="h-1 w-full" style="background-color:#3671C6"></div>
+                        <div class="p-5 flex flex-col gap-3">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-mono-lg text-text-secondary tabular-nums"
+                                    data-design-text-token="mono-lg">P2</span>
+                                <span id="p2-team" class="font-label text-label-sm text-text-secondary"
+                                    data-design-text-token="label-sm">Red Bull</span>
+                            </div>
+                            <h3 id="p2-driver" class="font-headline text-headline-sm text-text-primary"
+                                data-design-text-token="headline-sm">#3 Max Verstappen</h3>
+                            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-border-subtle">
+                                <div>
+                                    <span class="font-label text-label-sm text-text-secondary"
+                                        data-design-text-token="label-sm">Podium %</span>
+                                    <p id="p2-pod" class="font-mono text-mono-md text-text-primary tabular-nums"
+                                        data-design-text-token="mono-md">66%</p>
+                                </div>
+                                <div>
+                                    <span class="font-label text-label-sm text-text-secondary"
+                                        data-design-text-token="label-sm">Win %</span>
+                                    <p id="p2-win" class="font-mono text-mono-md text-text-primary tabular-nums"
+                                        data-design-text-token="mono-md">27%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- P1 (Center Elevated on Desktop, 1st on Mobile) -->
+                    <article
+                        class="order-1 md:order-2 bg-surface border-2 border-podium-gold rounded-lg overflow-hidden md:-translate-y-2">
+                        <div class="h-1.5 w-full bg-podium-gold"></div>
+                        <div class="p-6 flex flex-col gap-3">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-mono-lg text-podium-gold tabular-nums"
+                                    data-design-text-token="mono-lg">P1</span>
+                                <span id="p1-team"
+                                    class="px-2.5 py-0.5 rounded-full bg-podium-gold/15 border border-podium-gold/40 font-label text-label-sm text-podium-gold"
+                                    data-design-text-token="label-sm">FAVORITE • Mercedes</span>
+                            </div>
+                            <h3 id="p1-driver" class="font-headline text-headline-md text-text-primary"
+                                data-design-text-token="headline-md">#12 Kimi Antonelli</h3>
+                            <div class="grid grid-cols-2 gap-2 pt-3 border-t border-border-subtle">
+                                <div>
+                                    <span class="font-label text-label-sm text-text-secondary"
+                                        data-design-text-token="label-sm">Podium %</span>
+                                    <p id="p1-pod" class="font-mono text-mono-lg text-podium-gold tabular-nums"
+                                        data-design-text-token="mono-lg">79%</p>
+                                </div>
+                                <div>
+                                    <span class="font-label text-label-sm text-text-secondary"
+                                        data-design-text-token="label-sm">Win %</span>
+                                    <p id="p1-win" class="font-mono text-mono-lg text-text-primary tabular-nums"
+                                        data-design-text-token="mono-lg">38%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- P3 (Right on Desktop, 3rd on Mobile) -->
+                    <article class="order-3 bg-surface border border-border-subtle rounded-lg overflow-hidden">
+                        <div id="p3-bar" class="h-1 w-full" style="background-color:#27F4D2"></div>
+                        <div class="p-5 flex flex-col gap-3">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-mono-lg text-text-secondary tabular-nums"
+                                    data-design-text-token="mono-lg">P3</span>
+                                <span id="p3-team" class="font-label text-label-sm text-text-secondary"
+                                    data-design-text-token="label-sm">Mercedes</span>
+                            </div>
+                            <h3 id="p3-driver" class="font-headline text-headline-sm text-text-primary"
+                                data-design-text-token="headline-sm">#63 George Russell</h3>
+                            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-border-subtle">
+                                <div>
+                                    <span class="font-label text-label-sm text-text-secondary"
+                                        data-design-text-token="label-sm">Podium %</span>
+                                    <p id="p3-pod" class="font-mono text-mono-md text-text-primary tabular-nums"
+                                        data-design-text-token="mono-md">59%</p>
+                                </div>
+                                <div>
+                                    <span class="font-label text-label-sm text-text-secondary"
+                                        data-design-text-token="label-sm">Win %</span>
+                                    <p id="p3-win" class="font-mono text-mono-md text-text-primary tabular-nums"
+                                        data-design-text-token="mono-md">15%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Bottom Split: 60% Left Table & Sandbox / 40% Right Feature Importance & AI Outlook -->
+            <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                <!-- Left 60% (7 cols) -->
+                <div class="lg:col-span-7 flex flex-col gap-5">
+                    <!-- Full Grid Probability Table -->
+                    <div class="bg-surface border border-border-subtle rounded-lg overflow-hidden">
+                        <header class="px-5 py-4 border-b border-border-subtle">
+                            <h3 class="font-headline text-headline-sm text-text-primary"
+                                data-design-text-token="headline-sm">Full Grid Probability Table (Top 10 Contenders)
+                            </h3>
+                        </header>
+                        <div data-component-id="table-standard" data-component-type="table"
+                            data-component-variant="standard" class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="border-b border-border-subtle bg-surface-elevated">
+                                        <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary">
+                                            <span data-design-text-token="label-sm">Rank</span></th>
+                                        <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary">
+                                            <span data-design-text-token="label-sm">Driver</span></th>
+                                        <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary">
+                                            <span data-design-text-token="label-sm">Team</span></th>
+                                        <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary">
+                                            <span data-design-text-token="label-sm">Win %</span></th>
+                                        <th scope="col" class="px-4 py-3 font-label text-label-sm text-text-secondary">
+                                            <span data-design-text-token="label-sm">Podium %</span></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="prob-table-body"
+                                    class="divide-y divide-border-subtle font-mono text-mono-sm tabular-nums">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- What-If Scenario Sandbox -->
+                    <div class="bg-surface border border-border-subtle rounded-lg p-5 flex flex-col gap-4">
+                        <h3 class="font-headline text-headline-sm text-text-primary"
+                            data-design-text-token="headline-sm">What-If Scenario Sandbox</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="flex flex-col gap-1.5">
+                                <div class="flex items-center justify-between">
+                                    <label for="sc-slider" class="font-label text-label-sm text-text-secondary">Safety
+                                        Car Probability</label>
+                                    <span id="sc-val"
+                                        class="font-mono text-mono-sm text-text-primary tabular-nums">35%</span>
+                                </div>
+                                <input id="sc-slider" type="range" min="0" max="100" value="35" class="accent-primary">
+                            </div>
+                            <div class="flex flex-col gap-1.5">
+                                <div class="flex items-center justify-between">
+                                    <label for="rain-slider" class="font-label text-label-sm text-text-secondary">Rain
+                                        Risk</label>
+                                    <span id="rain-val"
+                                        class="font-mono text-mono-sm text-text-primary tabular-nums">10%</span>
+                                </div>
+                                <input id="rain-slider" type="range" min="0" max="100" value="10"
+                                    class="accent-primary">
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-1.5">
+                            <label for="grid-override" class="font-label text-label-sm text-text-secondary">Projected
+                                Grid Override</label>
+                            <select id="grid-override"
+                                class="bg-surface-elevated border border-border-subtle rounded px-3 py-2 font-body text-body-md text-text-primary focus:border-primary focus:ring-0">
+                                <option value="default" selected>Model Default</option>
+                                <option value="swap">Swap P1/P2</option>
+                                <option value="penalty">Top Contender +5 Grid Penalty</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right 40% (5 cols) -->
+                <div class="lg:col-span-5 flex flex-col gap-5">
+                    <!-- Model Feature Importance -->
+                    <div class="bg-surface border border-border-subtle rounded-lg p-5 flex flex-col gap-4">
+                        <h3 class="font-headline text-headline-sm text-text-primary"
+                            data-design-text-token="headline-sm">Model Feature Importance</h3>
+                        <div class="flex flex-col gap-3">
+                            <div>
+                                <div class="flex justify-between font-label text-label-sm mb-1"><span
+                                        class="text-text-primary">Recent 5-Race Momentum</span><span id="fi-1-val"
+                                        class="font-mono text-text-secondary tabular-nums">35%</span></div>
+                                <div class="h-2 rounded-full bg-surface-elevated overflow-hidden">
+                                    <div id="fi-1-bar" class="h-full bg-primary" style="width:35%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-label text-label-sm mb-1"><span
+                                        class="text-text-primary">Circuit Archetype Match</span><span id="fi-2-val"
+                                        class="font-mono text-text-secondary tabular-nums">30%</span></div>
+                                <div class="h-2 rounded-full bg-surface-elevated overflow-hidden">
+                                    <div id="fi-2-bar" class="h-full bg-podium-gold" style="width:30%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-label text-label-sm mb-1"><span
+                                        class="text-text-primary">Projected Grid Pace</span><span id="fi-3-val"
+                                        class="font-mono text-text-secondary tabular-nums">25%</span></div>
+                                <div class="h-2 rounded-full bg-surface-elevated overflow-hidden">
+                                    <div id="fi-3-bar" class="h-full bg-status-positive" style="width:25%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-label text-label-sm mb-1"><span
+                                        class="text-text-primary">Constructor Reliability</span><span id="fi-4-val"
+                                        class="font-mono text-text-secondary tabular-nums">10%</span></div>
+                                <div class="h-2 rounded-full bg-surface-elevated overflow-hidden">
+                                    <div id="fi-4-bar" class="h-full bg-team-mercedes" style="width:10%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Race Outlook -->
+                    <div class="bg-surface border border-primary rounded-lg p-5 flex flex-col gap-3">
+                        <div class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary text-xl"
+                                aria-hidden="true">psychology</span>
+                            <h3 class="font-headline text-headline-sm text-text-primary"
+                                data-design-text-token="headline-sm">AI Race Outlook</h3>
+                        </div>
+                        <p id="ai-outlook-text" class="font-body text-body-md text-text-secondary"
+                            data-design-text-token="body-md">
+                            Mercedes carries a 0.18s long-run pace advantage into Yas Marina thanks to strong Sector 3
+                            traction and low thermal degradation. Antonelli leads rolling 5-race momentum, while
+                            Verstappen and Russell remain primary threats if an early Safety Car compresses pit windows.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Mobile Sticky Bottom Tab Bar -->
+        <nav aria-label="Mobile Navigation"
+            class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-surface border-t border-border-subtle grid grid-cols-5 h-16">
+            <a href="../overview/F1AnalyticsHubOverview.html"
+                class="flex flex-col items-center justify-center gap-0.5 text-text-secondary">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">home</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Overview</span>
+            </a>
+            <a href="../teams/ConstructorsDirectory.html"
+                class="flex flex-col items-center justify-center gap-0.5 text-text-secondary">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">groups</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Teams</span>
+            </a>
+            <a href="../team-profile/ConstructorTeamProfile.html"
+                class="flex flex-col items-center justify-center gap-0.5 text-text-secondary">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">garage</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+            </a>
+            <a href="../driver-analytics/DriverWeekendReport.html"
+                class="flex flex-col items-center justify-center gap-0.5 text-text-secondary">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">analytics</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Driver</span>
+            </a>
+            <a href="../predict/RacePodiumPredictor.html" aria-current="page"
+                class="flex flex-col items-center justify-center gap-0.5 text-text-primary border-t-2 border-primary">
+                <span class="material-symbols-outlined text-xl text-primary" aria-hidden="true">emoji_events</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Predict</span>
+            </a>
+        </nav>
+    </div>
+
+    <script>
+        const CONTENDERS = [
+            { id: 'ANT', driver: '#12 Kimi Antonelli', team: 'Mercedes', color: '#27F4D2', baseScore: 86, wetSkill: 1.04, chaosFactor: 0.96 },
+            { id: 'VER', driver: '#3 Max Verstappen', team: 'Red Bull', color: '#3671C6', baseScore: 76, wetSkill: 1.15, chaosFactor: 1.10 },
+            { id: 'RUS', driver: '#63 George Russell', team: 'Mercedes', color: '#27F4D2', baseScore: 68, wetSkill: 1.05, chaosFactor: 1.02 },
+            { id: 'NOR', driver: '#1 Lando Norris', team: 'McLaren', color: '#FF8000', baseScore: 61, wetSkill: 1.04, chaosFactor: 1.03 },
+            { id: 'HAM', driver: '#44 Lewis Hamilton', team: 'Ferrari', color: '#E8002D', baseScore: 54, wetSkill: 1.14, chaosFactor: 1.08 },
+            { id: 'PIA', driver: '#81 Oscar Piastri', team: 'McLaren', color: '#FF8000', baseScore: 50, wetSkill: 1.01, chaosFactor: 1.05 },
+            { id: 'LEC', driver: '#16 Charles Leclerc', team: 'Ferrari', color: '#E8002D', baseScore: 47, wetSkill: 1.03, chaosFactor: 1.04 },
+            { id: 'HAD', driver: '#6 Isack Hadjar', team: 'Red Bull', color: '#3671C6', baseScore: 28, wetSkill: 0.98, chaosFactor: 1.07 },
+            { id: 'LAW', driver: '#30 Liam Lawson', team: 'Racing Bulls', color: '#6692FF', baseScore: 19, wetSkill: 1.02, chaosFactor: 1.12 },
+            { id: 'GAS', driver: '#10 Pierre Gasly', team: 'Alpine', color: '#FF87BC', baseScore: 15, wetSkill: 1.06, chaosFactor: 1.14 }
+        ];
+
+        let activeMode = 'pre';
+
+        function runSimulation() {
+            const scProb = parseInt(document.getElementById('sc-slider').value, 10);
+            const rainProb = parseInt(document.getElementById('rain-slider').value, 10);
+            const weather = document.getElementById('weather-condition').value;
+            const override = document.getElementById('grid-override').value;
+
+            document.getElementById('sc-val').textContent = scProb + '%';
+            document.getElementById('rain-val').textContent = rainProb + '%';
+
+            const weatherMult = weather === 'wet' ? 1.0 : weather === 'mixed' ? 0.55 : 0.0;
+            const effectiveWet = Math.min(1, rainProb / 100 + weatherMult * 0.5);
+            const chaos = (scProb - 35) / 100;
+
+            // Feature importance shifts with Mode A vs Mode B
+            if (activeMode === 'post') {
+                document.getElementById('fi-1-val').textContent = '20%';
+                document.getElementById('fi-1-bar').style.width = '20%';
+                document.getElementById('fi-2-val').textContent = '25%';
+                document.getElementById('fi-2-bar').style.width = '25%';
+                document.getElementById('fi-3-val').textContent = '45%';
+                document.getElementById('fi-3-bar').style.width = '45%';
+            } else {
+                document.getElementById('fi-1-val').textContent = '35%';
+                document.getElementById('fi-1-bar').style.width = '35%';
+                document.getElementById('fi-2-val').textContent = '30%';
+                document.getElementById('fi-2-bar').style.width = '30%';
+                document.getElementById('fi-3-val').textContent = '25%';
+                document.getElementById('fi-3-bar').style.width = '25%';
+            }
+
+            const scored = CONTENDERS.map((c, idx) => {
+                let score = c.baseScore;
+                if (activeMode === 'post') {
+                    if (c.id === 'VER') score += 9;
+                    if (c.id === 'PIA') score += 7;
+                }
+                score *= 1 + (c.wetSkill - 1) * effectiveWet * 2.2;
+                score *= 1 + (c.chaosFactor - 1) * chaos * 1.8;
+
+                if (override === 'swap') {
+                    if (idx === 0) score -= 11;
+                    if (idx === 1) score += 11;
+                } else if (override === 'penalty' && idx === 0) {
+                    score -= 22;
+                }
+                return { ...c, score: Math.max(4, score) };
+            });
+
+            scored.sort((a, b) => b.score - a.score);
+            const totalExp = scored.reduce((sum, c) => sum + Math.pow(c.score / 20, 2.3), 0);
+
+            const results = scored.map((c, idx) => {
+                const winPct = Math.max(1, Math.round((Math.pow(c.score / 20, 2.3) / totalExp) * 100));
+                const podPct = Math.min(92, Math.max(winPct + 4, Math.round(winPct * 1.7 + Math.max(0, 28 - idx * 4))));
+                return { ...c, winPct, podPct };
+            });
+
+            // Update Podium Cards
+            const [p1, p2, p3] = results;
+            document.getElementById('p1-team').textContent = `FAVORITE • ${p1.team}`;
+            document.getElementById('p1-driver').textContent = p1.driver;
+            document.getElementById('p1-pod').textContent = `${p1.podPct}%`;
+            document.getElementById('p1-win').textContent = `${p1.winPct}%`;
+
+            document.getElementById('p2-bar').style.backgroundColor = p2.color;
+            document.getElementById('p2-team').textContent = p2.team;
+            document.getElementById('p2-driver').textContent = p2.driver;
+            document.getElementById('p2-pod').textContent = `${p2.podPct}%`;
+            document.getElementById('p2-win').textContent = `${p2.winPct}%`;
+
+            document.getElementById('p3-bar').style.backgroundColor = p3.color;
+            document.getElementById('p3-team').textContent = p3.team;
+            document.getElementById('p3-driver').textContent = p3.driver;
+            document.getElementById('p3-pod').textContent = `${p3.podPct}%`;
+            document.getElementById('p3-win').textContent = `${p3.winPct}%`;
+
+            // Update Top 10 Probability Table
+            const tbody = document.getElementById('prob-table-body');
+            tbody.innerHTML = results.map((r, i) => {
+                const rank = i + 1;
+                const rankColor = rank === 1 ? 'text-podium-gold' : rank <= 3 ? 'text-text-primary' : 'text-text-secondary';
+                const barColor = rank === 1 ? '#FACC15' : r.color;
+                return `<tr>
+          <td class="px-4 py-2.5 ${rankColor}">P${rank}</td>
+          <td class="px-4 py-2.5 font-body text-text-primary">${r.driver}</td>
+          <td class="px-4 py-2.5 font-body text-text-secondary">${r.team}</td>
+          <td class="px-4 py-2.5 ${rank <= 3 ? 'text-text-primary' : 'text-text-secondary'}">${r.winPct}%</td>
+          <td class="px-4 py-2.5">
+            <div class="flex items-center gap-2">
+              <div class="w-24 h-2 rounded-full bg-surface-elevated overflow-hidden">
+                <div class="h-full" style="width:${r.podPct}%; background-color:${barColor}"></div>
+              </div>
+              <span class="${rank <= 3 ? 'text-text-primary' : 'text-text-secondary'}">${r.podPct}%</span>
+            </div>
+          </td>
+        </tr>`;
+            }).join('');
+
+            // Update AI Race Outlook
+            const modeLabel = activeMode === 'post' ? 'Post-Qualifying Live grid pace' : 'Pre-Weekend long-run telemetry';
+            const scNote = scProb >= 60 ? 'Elevated Safety Car probability compresses pit windows and boosts undercut variance for midfield runners.' : 'Low-to-moderate Safety Car risk favors clean-air track position and 1-stop Medium-Hard execution.';
+            const rainNote = effectiveWet > 0.45 ? ` Wet/mixed conditions significantly elevate ${p1.driver} and ${p2.driver} on Intermediate crossover laps.` : '';
+            document.getElementById('ai-outlook-text').textContent =
+                `Based on ${modeLabel}, ${p1.driver} (${p1.team}) leads the Yas Marina simulation at ${p1.winPct}% win probability ahead of ${p2.driver} (${p2.winPct}%). ${scNote}${rainNote}`;
+        }
+
+        document.getElementById('sc-slider').addEventListener('input', runSimulation);
+        document.getElementById('rain-slider').addEventListener('input', runSimulation);
+        document.getElementById('weather-condition').addEventListener('change', runSimulation);
+        document.getElementById('grid-override').addEventListener('change', runSimulation);
+
+        document.querySelectorAll('.mode-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                activeMode = btn.dataset.mode || 'pre';
+                document.querySelectorAll('.mode-btn').forEach((b) => {
+                    b.classList.remove('bg-surface-elevated', 'text-text-primary');
+                    b.classList.add('text-text-secondary');
+                });
+                btn.classList.add('bg-surface-elevated', 'text-text-primary');
+                btn.classList.remove('text-text-secondary');
+                runSimulation();
+            });
+        });
+
+        runSimulation();
+    </script>
+
+
+</body>
+
+</html>

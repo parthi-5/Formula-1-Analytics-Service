@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2. Teams — Constructors Directory</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'background': '#0B0E14',
+                        'surface': '#141923',
+                        'on-surface': '#F8FAFC',
+                        'surface-elevated': '#1A202C',
+                        'on-surface-elevated': '#F8FAFC',
+                        'border-subtle': '#1E2532',
+                        'primary': '#E10600',
+                        'on-primary': '#FFFFFF',
+                        'primary-container': '#410100',
+                        'on-primary-container': '#FFDAD4',
+                        'text-primary': '#F8FAFC',
+                        'text-secondary': '#94A3B8',
+                        'text-muted': '#64748B',
+                        'status-positive': '#22C55E',
+                        'status-negative': '#EF4444',
+                        'status-warning': '#F59E0B',
+                        'podium-gold': '#FACC15',
+                        'tire-soft': '#EF4444',
+                        'tire-medium': '#FACC15',
+                        'tire-hard': '#F8FAFC',
+                        'tire-inter': '#22C55E',
+                        'tire-wet': '#3B82F6',
+                        'team-mclaren': '#FF8000',
+                        'team-mercedes': '#27F4D2',
+                        'team-redbull': '#3671C6',
+                        'team-ferrari': '#E8002D',
+                        'team-aston': '#229971',
+                        'team-williams': '#64C4FF',
+                        'team-alpine': '#FF87BC',
+                        'team-rb': '#6692FF',
+                        'team-haas': '#B6BABD',
+                        'team-audi': '#F50537',
+                        'team-cadillac': '#D4AF37',
+                    },
+                    borderRadius: {
+                        'sm': '4px',
+                        'DEFAULT': '8px',
+                        'md': '10px',
+                        'lg': '12px',
+                        'xl': '16px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section': '40px',
+                        'page-margin': '24px',
+                    },
+                    fontFamily: {
+                        'display': ['"Space Grotesk"', 'sans-serif'],
+                        'headline': ['"Space Grotesk"', 'sans-serif'],
+                        'body': ['"Inter"', 'sans-serif'],
+                        'label': ['"Inter"', 'sans-serif'],
+                        'mono': ['"JetBrains Mono"', 'monospace'],
+                    },
+                    fontSize: {
+                        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+                        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+                        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+                        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+                        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+                        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+                        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+                        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+                    },
+                    transitionDuration: {
+                        'state-change': '120ms',
+                        'surface-enter': '200ms',
+                        'surface-exit': '150ms',
+                    },
+                    transitionDelay: {
+                        'state-change': '0ms',
+                        'surface-enter': '0ms',
+                        'surface-exit': '0ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'ease-out',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+                    },
+                },
+            },
+        };
+        if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+        rel="stylesheet">
+    <style>
+        .material-symbols-outlined {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-text-primary font-body">
+    <div class="min-h-[1024px] flex flex-col pb-20 md:pb-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <!-- Persistent Top Navigation Bar (Desktop & Tablet) -->
+        <header class="sticky top-0 z-30 bg-surface border-b border-border-subtle">
+            <div class="max-w-7xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-4">
+                <a href="../overview/F1AnalyticsHubOverview.html" class="flex items-center gap-3 shrink-0">
+                    <svg class="w-7 h-7 text-primary" viewBox="0 0 32 24" fill="none" aria-hidden="true">
+                        <path d="M2 18L9 6H17L12 14H22L26 6H30L24 18H2Z" fill="currentColor"></path>
+                    </svg>
+                    <span class="font-headline text-headline-sm text-text-primary"
+                        data-design-text-token="headline-sm">F1 Analytics Hub</span>
+                </a>
+
+                <nav aria-label="Primary Navigation"
+                    class="hidden md:flex items-center gap-5 lg:gap-7 overflow-x-auto h-full">
+                    <a href="../overview/F1AnalyticsHubOverview.html"
+                        class="h-full inline-flex items-center border-b-2 border-transparent text-text-secondary hover:text-text-primary font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+                        <span data-design-text-token="label-lg">1. Overview</span>
+                    </a>
+                    <a href="../teams/ConstructorsDirectory.html" aria-current="page"
+                        class="h-full inline-flex items-center border-b-2 border-primary text-text-primary font-label text-label-lg whitespace-nowrap">
+                        <span data-design-text-token="label-lg">2. Teams</span>
+                    </a>
+                    <a href="../team-profile/ConstructorTeamProfile.html"
+                        class="h-full inline-flex items-center border-b-2 border-transparent text-text-secondary hover:text-text-primary font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+                        <span data-design-text-token="label-lg">3. Team Profile</span>
+                    </a>
+                    <a href="../driver-analytics/DriverWeekendReport.html"
+                        class="h-full inline-flex items-center border-b-2 border-transparent text-text-secondary hover:text-text-primary font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+                        <span data-design-text-token="label-lg">4. Driver Analytics</span>
+                    </a>
+                    <a href="../predict/RacePodiumPredictor.html"
+                        class="h-full inline-flex items-center border-b-2 border-transparent text-text-secondary hover:text-text-primary font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+                        <span data-design-text-token="label-lg">5. Predict</span>
+                    </a>
+                </nav>
+
+                <div class="flex items-center gap-2.5 shrink-0">
+                    <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot"
+                        role="status" aria-label="Live telemetry active"
+                        class="inline-block w-2 h-2 rounded-full bg-status-positive"></span>
+                    <span class="font-mono text-mono-sm text-text-secondary tabular-nums"
+                        data-design-text-token="mono-sm">2026 SEASON</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 w-full max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-8 flex flex-col gap-6">
+            <!-- Filter Header -->
+            <section aria-labelledby="teams-heading"
+                class="bg-surface border border-border-subtle rounded-xl p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <div>
+                    <h1 id="teams-heading" class="font-headline text-headline-lg text-text-primary"
+                        data-design-text-token="headline-lg">
+                        Constructors &amp; Teams Directory
+                    </h1>
+                    <p class="font-body text-body-md text-text-secondary mt-1" data-design-text-token="body-md">
+                        Click any team card to inspect full constructor deep-dive, driver lineup &amp; ownership
+                        lineage.
+                    </p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <div class="flex items-center gap-2">
+                        <label for="teams-year-filter" class="font-label text-label-md text-text-secondary"
+                            data-design-text-token="label-md">Season</label>
+                        <select id="teams-year-filter"
+                            class="bg-surface-elevated border border-border-subtle rounded px-3 py-2 font-mono text-mono-md text-text-primary focus:border-primary focus:ring-0">
+                            <option value="2026" selected>2026 (11 Teams)</option>
+                            <option value="2025">2025 (10 Teams)</option>
+                            <option value="2024">2024 (10 Teams)</option>
+                        </select>
+                    </div>
+                    <div class="relative">
+                        <span
+                            class="material-symbols-outlined text-text-secondary text-lg absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                            aria-hidden="true">search</span>
+                        <input id="team-search" type="search" placeholder="Search Team..." aria-label="Search Team"
+                            class="w-full sm:w-64 pl-9 pr-3 py-2 bg-surface-elevated border border-border-subtle rounded font-body text-body-md text-text-primary placeholder:text-text-secondary focus:border-primary focus:ring-0">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 11 Constructors Grid -->
+            <section aria-label="Constructors Grid" id="constructors-grid"
+                class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 items-stretch">
+                <!-- P1 Mercedes -->
+                <a href="../team-profile/ConstructorTeamProfile.html" data-team-id="mercedes"
+                    data-team="mercedes-amg petronas formula one team mercedes" data-component-id="card-interactive"
+                    data-component-type="card" data-component-variant="interactive"
+                    class="team-card group bg-surface border border-border-subtle hover:border-team-mercedes rounded-lg overflow-hidden flex flex-col h-full transition-colors duration-state-change">
+                    <div class="h-1 w-full bg-team-mercedes"></div>
+                    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                        <header class="flex items-start justify-between gap-2">
+                            <div>
+                                <h2 class="font-headline text-headline-sm text-text-primary group-hover:text-team-mercedes transition-colors duration-state-change"
+                                    data-design-text-token="headline-sm">Mercedes-AMG PETRONAS</h2>
+                                <p class="font-body text-body-sm text-text-secondary mt-0.5"
+                                    data-design-text-token="body-sm">Power Unit: Mercedes</p>
+                            </div>
+                            <span class="font-mono text-mono-md text-podium-gold tabular-nums"
+                                data-design-text-token="mono-md">P1</span>
+                        </header>
+                        <div class="flex items-center justify-between pt-3 border-t border-border-subtle">
+                            <span class="font-mono text-mono-sm text-text-secondary tabular-nums"
+                                data-design-text-token="mono-sm">736 PTS • 13 WINS</span>
+                            <span class="font-label text-label-md text-text-primary"
+                                data-design-text-token="label-md">View Team Profile -&gt;</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- P2 Ferrari -->
+                <a href="../team-profile/FerrariProfile.html" data-team-id="ferrari" data-team="scuderia ferrari hp"
+                    data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive"
+                    class="team-card group bg-surface border border-border-subtle hover:border-team-ferrari rounded-lg overflow-hidden flex flex-col h-full transition-colors duration-state-change">
+                    <div class="h-1 w-full bg-team-ferrari"></div>
+                    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                        <header class="flex items-start justify-between gap-2">
+                            <div>
+                                <h2 class="font-headline text-headline-sm text-text-primary group-hover:text-team-ferrari transition-colors duration-state-change"
+                                    data-design-text-token="headline-sm">Scuderia Ferrari HP</h2>
+                                <p class="font-body text-body-sm text-text-secondary mt-0.5"
+                                    data-design-text-token="body-sm">Power Unit: Ferrari</p>
+                            </div>
+                            <span class="font-mono text-mono-md text-text-primary tabular-nums"
+                                data-design-text-token="mono-md">P2</span>
+                        </header>
+                        <div class="flex items-center justify-between pt-3 border-t border-border-subtle">
+                            <span class="font-mono text-mono-sm text-text-secondary tabular-nums"
+                                data-design-text-token="mono-sm">545 PTS • 2 WINS</span>
+                            <span class="font-label text-label-md text-text-primary"
+                                data-design-text-token="label-md">View Team Profile -&gt;</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- P3 Red Bull -->
+                <a href="../team-profile/RedBullProfile.html" data-team-id="red-bull"
+                    data-team="oracle red bull racing ford" data-component-id="card-interactive"
+                    data-component-type="card" data-component-variant="interactive"
+                    class="team-card group bg-surface border border-border-subtle hover:border-team-redbull rounded-lg overflow-hidden flex flex-col h-full transition-colors duration-state-change">
+                    <div class="h-1 w-full bg-team-redbull"></div>
+                    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                        <header class="flex items-start justify-between gap-2">
+                            <div>
+                                <h2 class="font-headline text-headline-sm text-text-primary group-hover:text-team-redbull transition-colors duration-state-change"
+                                    data-design-text-token="headline-sm">Oracle Red Bull Racing</h2>
+                                <p class="font-body text-body-sm text-text-secondary mt-0.5"
+                                    data-design-text-token="body-sm">Power Unit: Red Bull Ford</p>
+                            </div>
+                            <span class="font-mono text-mono-md text-text-primary tabular-nums"
+                                data-design-text-token="mono-md">P3</span>
+                        </header>
+                        <div class="flex items-center justify-between pt-3 border-t border-border-subtle">
+                            <span class="font-mono text-mono-sm text-text-secondary tabular-nums"
+                                data-design-text-token="mono-sm">485 PTS • 5 WINS</span>
+                            <span class="font-label text-label-md text-text-primary"
+                                data-design-text-token="label-md">View Team Profile -&gt;</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- P4 McLaren -->
+                <a href="../team-profile/McLarenProfile.html" data-team-id="mclaren"
+                    data-team="mclaren mastercard f1 team mercedes" data-component-id="card-interactive"
+                    data-component-type="card" data-component-variant="interactive"
+                    class="team-card group bg-surface border border-border-subtle hover:border-team-mclaren rounded-lg overflow-hidden flex flex-col h-full transition-colors duration-state-change">
+                    <div class="h-1 w-full bg-team-mclaren"></div>
+                    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                        <header class="flex items-start justify-between gap-2">
+                            <div>
+                                <h2 class="font-headline text-headline-sm text-text-primary group-hover:text-team-mclaren transition-colors duration-state-change"
+                                    data-design-text-token="headline-sm">McLaren Mastercard F1</h2>
+                                <p class="font-body text-body-sm text-text-secondary mt-0.5"
+                                    data-design-text-token="body-sm">Power Unit: Mercedes</p>
+                            </div>
+                            <span class="font-mono text-mono-md text-text-primary tabular-nums"
+                                data-design-text-token="mono-md">P4</span>
+                        </header>
+                        <div class="flex items-center justify-between pt-3 border-t border-border-subtle">
+                            <span class="font-mono text-mono-sm text-text-secondary tabular-nums"
+                                data-design-text-token="mono-sm">484 PTS • 3 WINS</span>
+                            <span class="font-label text-label-md text-text-primary"
+                                data-design-text-token="label-md">View Team Profile -&gt;</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- P5 Racing Bulls -->
+                <a href="../team-profile/RacingBullsProfile.html" data-team-id="racing-bulls"
+                    data-team="visa cash app racing bulls f1 team red bull ford" data-component-id="card-interactive"
+                    data-component-type="card" data-component-variant="interactive"
+                    class="team-card group bg-surface border border-border-subtle hover:border-team-rb rounded-lg overflow-hidden flex flex-col h-full transition-colors duration-state-change">
+                    <div class="h-1 w-full bg-team-rb"></div>
+                    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                        <header class="flex items-start justify-between gap-2">
+                            <div>
+                                <h2 class="font-headline text-headline-sm text-text-primary group-hover:text-team-rb transition-colors duration-state-change"
+                                    data-design-text-token="headline-sm">Visa Cash App Racing Bulls</h2>
+                                <p class="font-body text-body-sm text-text-secondary mt-0.5"
+                                    data-design-text-token="body-sm">Power Unit: Red Bull Ford</p>
+                            </div>
+                            <span class="font-mono text-mono-md text-text-primary tabular-nums"
+                                data-design-text-token="mono-md">P5</span>
+                        </header>
+                        <div class="flex items-center justify-between pt-3 border-t border-border-subtle">
+                            <span class="font-mono text-mono-sm text-text-secondary tabular-nums"
+                                data-design-text-token="mono-sm">116 PTS • 0 WINS</span>
+                            <span class="font-label text-label-md text-text-primary"
+                                data-design-text-token="label-md">View Team Profile -&gt;</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- P6 Alpine -->
+                <a href="../team-profile/AlpineProfile.html" data-team-id="alpine"
+                    data-team="bwt alpine formula one team mercedes" data-component-id="card-interactive"
+                    data-component-type="card" data-component-variant="interactive"
+                    class="team-card group bg-surface border border-border-subtle hover:border-team-alpine rounded-lg overflow-hidden flex flex-col h-full transition-colors duration-state-change">
+                    <div class="h-1 w-full bg-team-alpine"></div>
+                    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                        <header class="flex items-start justify-between gap-2">
+                            <div>
+                                <h2 class="font-headline text-headline-sm text-text-primary group-hover:text-team-alpine transition-colors duration-state-change"
+                                    data-design-text-token="headline-sm">BWT Alpine Formula One</h2>
+                                <p class="font-body text-body-sm text-text-secondary mt-0.5"
+                                    data-design-text-token="body-sm">Power Unit: Mercedes</p>
+                            </div>
+                            <span class="font-mono text-mono-md text-text-primary tabular-nums"
+                                data-design-text-token="mono-md">P6</span>
+                        </header>
+                        <div class="flex items-center justify-between pt-3 border-t border-border-subtle">
+                            <span class="font-mono text-mono-sm text-text-secondary tabular-nums"
+                                data-design-text-token="mono-sm">89 PTS • 0 WINS</span>
+                            <span class="font-label text-label-md text-text-primary"
+                                data-design-text-token="label-md">View Team Profile -&gt;</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- P7 Haas -->
+                <a href="../team-profile/HaasProfile.html" data-team-id="haas" data-team="tgr haas f1 team ferrari"
+                    data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive"
+                    class="team-card group bg-surface border border-border-subtle hover:border-team-haas rounded-lg overflow-hidden flex flex-col h-full transition-colors duration-state-change">
+                    <div class="h-1 w-full bg-team-haas"></div>
+                    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                        <header class="flex items-start justify-between gap-2">
+                            <div>
+                                <h2 class="font-headline text-headline-sm text-text-primary group-hover:text-team-haas transition-colors duration-state-change"
+                                    data-design-text-token="headline-sm">TGR Haas F1 Team</h2>
+                                <p class="font-body text-body-sm text-text-secondary mt-0.5"
+                                    data-design-text-token="body-sm">Power Unit: Ferrari</p>
+                            </div>
+                            <span class="font-mono text-mono-md text-text-primary tabular-nums"
+                                data-design-text-token="mono-md">P7</span>
+                        </header>
+                        <div class="flex items-center justify-between pt-3 border-t border-border-subtle">
+                            <span class="font-mono text-mono-sm text-text-secondary tabular-nums"
+                                data-design-text-token="mono-sm">32 PTS • 0 WINS</span>
+                            <span class="font-label text-label-md text-text-primary"
+                                data-design-text-token="label-md">View Team Profile -&gt;</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- P8 Audi -->
+                <a href="../team-profile/AudiProfile.html" data-team-id="audi" data-team="audi revolut f1 team"
+                    data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive"
+                    class="team-card group bg-surface border border-border-subtle hover:border-team-audi rounded-lg overflow-hidden flex flex-col h-full transition-colors duration-state-change">
+                    <div class="h-1 w-full bg-team-audi"></div>
+                    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                        <header class="flex items-start justify-between gap-2">
+                            <div>
+                                <h2 class="font-headline text-headline-sm text-text-primary group-hover:text-team-audi transition-colors duration-state-change"
+                                    data-design-text-token="headline-sm">Audi Revolut F1 Team</h2>
+                                <p class="font-body text-body-sm text-text-secondary mt-0.5"
+                                    data-design-text-token="body-sm">Power Unit: Audi</p>
+                            </div>
+                            <span class="font-mono text-mono-md text-text-primary tabular-nums"
+                                data-design-text-token="mono-md">P8</span>
+                        </header>
+                        <div class="flex items-center justify-between pt-3 border-t border-border-subtle">
+                            <span class="font-mono text-mono-sm text-text-secondary tabular-nums"
+                                data-design-text-token="mono-sm">29 PTS • 0 WINS</span>
+                            <span class="font-label text-label-md text-text-primary"
+                                data-design-text-token="label-md">View Team Profile -&gt;</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- P9 Williams -->
+                <a href="../team-profile/WilliamsProfile.html" data-team-id="williams"
+                    data-team="atlassian williams f1 team mercedes" data-component-id="card-interactive"
+                    data-component-type="card" data-component-variant="interactive"
+                    class="team-card group bg-surface border border-border-subtle hover:border-team-williams rounded-lg overflow-hidden flex flex-col h-full transition-colors duration-state-change">
+                    <div class="h-1 w-full bg-team-williams"></div>
+                    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                        <header class="flex items-start justify-between gap-2">
+                            <div>
+                                <h2 class="font-headline text-headline-sm text-text-primary group-hover:text-team-williams transition-colors duration-state-change"
+                                    data-design-text-token="headline-sm">Atlassian Williams F1</h2>
+                                <p class="font-body text-body-sm text-text-secondary mt-0.5"
+                                    data-design-text-token="body-sm">Power Unit: Mercedes</p>
+                            </div>
+                            <span class="font-mono text-mono-md text-text-primary tabular-nums"
+                                data-design-text-token="mono-md">P9</span>
+                        </header>
+                        <div class="flex items-center justify-between pt-3 border-t border-border-subtle">
+                            <span class="font-mono text-mono-sm text-text-secondary tabular-nums"
+                                data-design-text-token="mono-sm">16 PTS • 0 WINS</span>
+                            <span class="font-label text-label-md text-text-primary"
+                                data-design-text-token="label-md">View Team Profile -&gt;</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- P10 Aston Martin -->
+                <a href="../team-profile/AstonMartinProfile.html" data-team-id="aston-martin"
+                    data-team="aston martin aramco formula one team honda" data-component-id="card-interactive"
+                    data-component-type="card" data-component-variant="interactive"
+                    class="team-card group bg-surface border border-border-subtle hover:border-team-aston rounded-lg overflow-hidden flex flex-col h-full transition-colors duration-state-change">
+                    <div class="h-1 w-full bg-team-aston"></div>
+                    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                        <header class="flex items-start justify-between gap-2">
+                            <div>
+                                <h2 class="font-headline text-headline-sm text-text-primary group-hover:text-team-aston transition-colors duration-state-change"
+                                    data-design-text-token="headline-sm">Aston Martin Aramco</h2>
+                                <p class="font-body text-body-sm text-text-secondary mt-0.5"
+                                    data-design-text-token="body-sm">Power Unit: Honda</p>
+                            </div>
+                            <span class="font-mono text-mono-md text-text-primary tabular-nums"
+                                data-design-text-token="mono-md">P10</span>
+                        </header>
+                        <div class="flex items-center justify-between pt-3 border-t border-border-subtle">
+                            <span class="font-mono text-mono-sm text-text-secondary tabular-nums"
+                                data-design-text-token="mono-sm">7 PTS • 0 WINS</span>
+                            <span class="font-label text-label-md text-text-primary"
+                                data-design-text-token="label-md">View Team Profile -&gt;</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- P11 Cadillac -->
+                <a href="../team-profile/CadillacProfile.html" data-team-id="cadillac"
+                    data-team="cadillac formula 1 team ferrari" data-component-id="card-interactive"
+                    data-component-type="card" data-component-variant="interactive"
+                    class="team-card group bg-surface border border-border-subtle hover:border-podium-gold rounded-lg overflow-hidden flex flex-col h-full transition-colors duration-state-change">
+                    <div class="h-1 w-full bg-podium-gold"></div>
+                    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                        <header class="flex items-start justify-between gap-2">
+                            <div>
+                                <h2 class="font-headline text-headline-sm text-text-primary group-hover:text-podium-gold transition-colors duration-state-change"
+                                    data-design-text-token="headline-sm">Cadillac Formula 1 Team</h2>
+                                <p class="font-body text-body-sm text-text-secondary mt-0.5"
+                                    data-design-text-token="body-sm">Power Unit: Ferrari</p>
+                            </div>
+                            <span class="font-mono text-mono-md text-text-primary tabular-nums"
+                                data-design-text-token="mono-md">P11</span>
+                        </header>
+                        <div class="flex items-center justify-between pt-3 border-t border-border-subtle">
+                            <span class="font-mono text-mono-sm text-text-secondary tabular-nums"
+                                data-design-text-token="mono-sm">0 PTS • 0 WINS</span>
+                            <span class="font-label text-label-md text-text-primary"
+                                data-design-text-token="label-md">View Team Profile -&gt;</span>
+                        </div>
+                    </div>
+                </a>
+            </section>
+        </main>
+
+        <!-- Mobile Sticky Bottom Tab Bar -->
+        <nav aria-label="Mobile Navigation"
+            class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-surface border-t border-border-subtle grid grid-cols-5 h-16">
+            <a href="../overview/F1AnalyticsHubOverview.html"
+                class="flex flex-col items-center justify-center gap-0.5 text-text-secondary">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">home</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Overview</span>
+            </a>
+            <a href="../teams/ConstructorsDirectory.html" aria-current="page"
+                class="flex flex-col items-center justify-center gap-0.5 text-text-primary border-t-2 border-primary">
+                <span class="material-symbols-outlined text-xl text-primary" aria-hidden="true">groups</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Teams</span>
+            </a>
+            <a href="../team-profile/ConstructorTeamProfile.html"
+                class="flex flex-col items-center justify-center gap-0.5 text-text-secondary">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">garage</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+            </a>
+            <a href="../driver-analytics/DriverWeekendReport.html"
+                class="flex flex-col items-center justify-center gap-0.5 text-text-secondary">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">analytics</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Driver</span>
+            </a>
+            <a href="../predict/RacePodiumPredictor.html"
+                class="flex flex-col items-center justify-center gap-0.5 text-text-secondary">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">emoji_events</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Predict</span>
+            </a>
+        </nav>
+    </div>
+
+    <script>
+        const searchInput = document.getElementById('team-search');
+        const cards = document.querySelectorAll('.team-card');
+        searchInput.addEventListener('input', (e) => {
+            const q = e.target.value.trim().toLowerCase();
+            cards.forEach((card) => {
+                const hay = card.dataset.team || '';
+                card.classList.toggle('hidden', q !== '' && !hay.includes(q));
+            });
+        });
+
+        function persistTeamSelection(teamId) {
+            if (!teamId) return;
+            try { localStorage.setItem('selectedTeamId', teamId); } catch (err) { }
+            try { sessionStorage.setItem('selectedTeamId', teamId); } catch (err) { }
+        }
+
+        cards.forEach((card) => {
+            card.addEventListener('pointerdown', () => persistTeamSelection(card.dataset.teamId));
+            card.addEventListener('click', () => persistTeamSelection(card.dataset.teamId));
+        });
+    </script>
+
+
+</body>
+
+</html>
