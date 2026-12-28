@@ -1,25 +1,23 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import { TeamProfileView } from '@/components/TeamProfileView';
-import { isValidTeamId, TEAMS_DATA } from '@/data/teams';
 
-interface TeamProfileIndexProps {
-  searchParams: Promise<{ team?: string }>;
-}
+export const metadata: Metadata = {
+  title: '3. Team Profile — F1 Analytics Hub',
+};
 
-export async function generateMetadata({
-  searchParams,
-}: TeamProfileIndexProps): Promise<Metadata> {
-  const { team } = await searchParams;
-  const resolved = team && isValidTeamId(team) ? team : 'mercedes';
-  return {
-    title: `3. Team Profile — ${TEAMS_DATA[resolved].name}`,
-  };
-}
-
-export default async function TeamProfileIndexPage({
-  searchParams,
-}: TeamProfileIndexProps) {
-  const { team } = await searchParams;
-  const resolvedTeamId = team && isValidTeamId(team) ? team : 'mercedes';
-  return <TeamProfileView teamId={resolvedTeamId} />;
+export default function TeamProfileIndexPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="flex-1 w-full max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-8">
+          <div className="bg-surface border border-border-subtle rounded-xl p-6 font-mono text-mono-sm text-text-secondary">
+            Loading constructor profile...
+          </div>
+        </main>
+      }
+    >
+      <TeamProfileView />
+    </Suspense>
+  );
 }

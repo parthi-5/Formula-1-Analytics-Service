@@ -1,27 +1,17 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { Suspense } from 'react';
 import { TeamProfileView } from '@/components/TeamProfileView';
-import { isValidTeamId, TEAMS_DATA, TEAMS_LIST } from '@/data/teams';
 
 interface TeamProfilePageProps {
   params: Promise<{ teamId: string }>;
-}
-
-export function generateStaticParams() {
-  return TEAMS_LIST.map((team) => ({
-    teamId: team.id,
-  }));
 }
 
 export async function generateMetadata({
   params,
 }: TeamProfilePageProps): Promise<Metadata> {
   const { teamId } = await params;
-  if (!isValidTeamId(teamId)) {
-    return { title: '3. Team Profile — F1 Analytics Hub' };
-  }
   return {
-    title: `3. Team Profile — ${TEAMS_DATA[teamId].name}`,
+    title: `3. Team Profile — ${teamId} | F1 Analytics Hub`,
   };
 }
 
@@ -29,8 +19,17 @@ export default async function TeamProfileDynamicPage({
   params,
 }: TeamProfilePageProps) {
   const { teamId } = await params;
-  if (!isValidTeamId(teamId)) {
-    notFound();
-  }
-  return <TeamProfileView teamId={teamId} />;
+  return (
+    <Suspense
+      fallback={
+        <main className="flex-1 w-full max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-8">
+          <div className="bg-surface border border-border-subtle rounded-xl p-6 font-mono text-mono-sm text-text-secondary">
+            Loading constructor profile...
+          </div>
+        </main>
+      }
+    >
+      <TeamProfileView initialConstructorId={teamId} />
+    </Suspense>
+  );
 }
